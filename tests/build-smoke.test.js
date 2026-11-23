@@ -15,14 +15,15 @@ test('production output contains the site and resolvable relative assets', () =>
   const html = readFileSync(htmlPath, 'utf8');
   assert.match(html, /<title>Aura Homoeos \| A Journey to Better Health<\/title>/);
 
-  const localAssets = [...html.matchAll(/(?:src|href)="(\.\/assets\/[^"]+)"/g)]
+  const localAssets = [...html.matchAll(/(?:src|href)="((?:\.|\/aura)\/assets\/[^"]+)"/g)]
     .map(([, assetPath]) => assetPath);
 
   assert.equal(localAssets.length, 2, 'Expected one built script and one stylesheet.');
 
   localAssets.forEach((assetPath) => {
+    const relativeAsset = assetPath.replace(/^(?:\.|\/aura)\//, '');
     assert.ok(
-      existsSync(resolve(outputDirectory, assetPath.slice(2))),
+      existsSync(resolve(outputDirectory, relativeAsset)),
       `Built asset does not exist: ${assetPath}`,
     );
   });
@@ -57,6 +58,9 @@ test('production output contains the site and resolvable relative assets', () =>
 
   assert.match(html, /9:30 AM - 12:30 PM/);
   assert.match(html, /7:00 PM - 9:00 PM/);
+  assert.match(html, /Diabetes/);
+  assert.match(html, /Blood Pressure/);
+  assert.match(html, /Cholesterol/);
   assert.match(html, /Dr\. Jyoti Kanwat/);
   assert.match(html, /B\.H\.M\.S\./);
   assert.match(html, /Reg\. No\. 8955/);
