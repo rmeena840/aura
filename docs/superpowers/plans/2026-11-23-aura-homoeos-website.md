@@ -39,6 +39,7 @@
 - Create `vite.config.js` — relative asset base for GitHub Pages project paths.
 - Create `.gitignore` — exclude dependencies and build output.
 - Create `index.html` — document metadata, accessible page structure, and app entry.
+- Create `public/favicon.svg` — an original, lightweight clinic mark.
 - Create `src/main.js` — initialize the decorative scene and coordinate page behavior.
 - Create `src/scene.js` — Three.js scene lifecycle, resize handling, fallback, and reduced-motion behavior.
 - Create `src/styles.css` — responsive visual system, accessible states, and non-WebGL hero fallback.
@@ -81,6 +82,7 @@
 **Files:**
 - Modify: `index.html`
 - Modify: `src/styles.css`
+- Create: `public/favicon.svg`
 
 **Interfaces:**
 - Reuse the hero container and semantic shell established in Task 1.
@@ -88,7 +90,7 @@
 
 - [ ] **Step 1: Add the clinic information and action links**
 
-  Add a hero headline and primary call action, concise factual homeopathic care introduction, practitioner credentials, daily hours, address, phone, and links to the supplied map and Instagram URL. Use `tel:8003510073` for the phone action. Do not list named conditions or promise outcomes.
+  Add a hero headline and primary call action, concise factual homeopathic care introduction, practitioner credentials, daily hours, address, phone, and links to the supplied map and Instagram URL. Use `tel:8003510073` for the phone action. Add an original favicon with a relative link. Do not list named conditions or promise outcomes.
 
 - [ ] **Step 2: Style the responsive clinic page**
 
