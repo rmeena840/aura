@@ -1,0 +1,102 @@
+- generic [ref=f8e2]:
+  - banner [ref=f8e3]:
+    - link "Aura Homoeos home" [ref=f8e4] [cursor=pointer]:
+      - /url: "#top"
+      - generic [ref=f8e5]:
+        - text: Aura Homoeos
+        - generic [ref=f8e6]: A journey to better health
+    - navigation "Main navigation" [ref=f8e7]:
+      - link "Care" [ref=f8e8] [cursor=pointer]:
+        - /url: "#care"
+      - link "Doctor" [ref=f8e9] [cursor=pointer]:
+        - /url: "#doctor"
+      - link "Visit" [ref=f8e10] [cursor=pointer]:
+        - /url: "#visit"
+    - link "Call the clinic" [ref=f8e11] [cursor=pointer]:
+      - /url: tel:8003510073
+  - main [ref=f8e12]:
+    - region "Care that begins with listening." [ref=f8e13]:
+      - generic [ref=f8e14]:
+        - paragraph [ref=f8e15]: Homeopathic care / Jaipur
+        - heading "Care that begins with listening." [level=1] [ref=f8e17]
+        - paragraph [ref=f8e18]: A thoughtful space for homeopathic consultation and care, guided by your individual needs.
+        - generic [ref=f8e19]:
+          - link "Call 8003510073" [ref=f8e20] [cursor=pointer]:
+            - /url: tel:8003510073
+            - text: Call 8003510073
+            - generic [aria-hidden] [ref=f8e21]: ">"
+          - link "Plan your visit" [ref=f8e22] [cursor=pointer]:
+            - /url: "#visit"
+        - paragraph [ref=f8e23]:
+          - text: Open every day
+          - generic [ref=f8e24]: 9:30 AM - 12:30 PM
+          - generic [ref=f8e25]: /7:00 PM - 9:00 PM
+      - generic [ref=f8e29]: A considered approach to care
+      - generic [aria-hidden] [ref=f8e30]: 01 / 03
+    - region "Your story is part of the conversation." [ref=f8e31]:
+      - generic [ref=f8e32]:
+        - text: "01"
+        - generic [ref=f8e33]: Our approach
+      - generic [ref=f8e34]:
+        - paragraph [ref=f8e35]: A space to be heard
+        - heading "Your story is part of the conversation." [level=2] [ref=f8e36]
+        - paragraph [ref=f8e37]: Homeopathic consultations at Aura Homoeos are centered on understanding each person's needs. Dr. Jyoti Kanwat offers homeopathic consultation and treatment for a wide range of health concerns.
+        - paragraph [ref=f8e38]: Every consultation is an opportunity to ask questions and discuss care that is right for you.
+      - generic [aria-hidden] [ref=f8e39]:
+        - generic [ref=f8e40]: Care
+        - generic [ref=f8e41]: with
+        - generic [ref=f8e42]: attention
+    - region "Dr. Jyoti Kanwat" [ref=f8e43]:
+      - generic [ref=f8e44]:
+        - generic [aria-hidden] [ref=f8e45]:
+          - generic [ref=f8e46]: JK
+          - generic [ref=f8e47]: Aura Homoeos / Jaipur
+          - generic [ref=f8e49]: B.H.M.S.
+        - generic [ref=f8e50]:
+          - generic [ref=f8e51]:
+            - text: "02"
+            - generic [ref=f8e52]: Your practitioner
+          - paragraph [ref=f8e53]: Meet your doctor
+          - heading "Dr. Jyoti Kanwat" [level=2] [ref=f8e54]
+          - paragraph [ref=f8e55]: B.H.M.S. | Reg. No. 8955
+          - paragraph [ref=f8e56]: At Aura Homoeos, Dr. Jyoti Kanwat provides homeopathic consultation and treatment with attention to each person's individual needs.
+    - region "Make time for your visit." [ref=f8e57]:
+      - generic [ref=f8e58]:
+        - text: "03"
+        - generic [ref=f8e59]: Plan a visit
+      - generic [ref=f8e60]:
+        - paragraph [ref=f8e61]: We're here every day
+        - heading "Make time for your visit." [level=2] [ref=f8e62]
+      - generic [ref=f8e63]:
+        - generic [ref=f8e64]:
+          - text: Clinic hours
+          - paragraph [ref=f8e65]: Every day
+          - paragraph [ref=f8e66]: 9:30 AM to 12:30 PM
+          - paragraph [ref=f8e67]: 7:00 PM to 9:00 PM
+          - generic [aria-hidden] [ref=f8e68]: "*"
+        - generic [ref=f8e69]:
+          - text: Find the clinic
+          - heading "Aura Homoeos" [level=3] [ref=f8e70]
+          - generic [ref=f8e71]: 16, Ratan Nagar, Dahar Ka Balaji, Sikar Road, Jaipur, Rajasthan 302039
+          - link "Open in Google Maps" [ref=f8e72] [cursor=pointer]:
+            - /url: https://maps.app.goo.gl/PMdwdZ1W32cDrYLd8
+            - text: Open in Google Maps
+            - generic [aria-hidden] [ref=f8e73]: ">"
+        - generic [ref=f8e74]:
+          - text: Get in touch
+          - heading "We'd be glad to hear from you." [level=3] [ref=f8e75]
+          - link "8003510073" [ref=f8e76] [cursor=pointer]:
+            - /url: tel:8003510073
+          - link "Follow on Instagram" [ref=f8e77] [cursor=pointer]:
+            - /url: https://www.instagram.com/aurahomoeos/
+            - text: Follow on Instagram
+            - generic [aria-hidden] [ref=f8e78]: ">"
+  - contentinfo [ref=f8e79]:
+    - link "Aura Homoeos A journey to better health" [ref=f8e80] [cursor=pointer]:
+      - /url: "#top"
+      - generic [ref=f8e81]:
+        - text: Aura Homoeos
+        - generic [ref=f8e82]: A journey to better health
+    - paragraph [ref=f8e83]: Dr. Jyoti Kanwat | B.H.M.S. | Reg. No. 8955
+    - link "Back to top" [ref=f8e84] [cursor=pointer]:
+      - /url: "#top"

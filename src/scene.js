@@ -1,16 +1,15 @@
 import * as THREE from 'three';
-import { getDocumentScrollProgress } from './scroll-progress.js';
 
-const FALLBACK_CLASS = 'hero__visual--fallback';
+const FALLBACK_CLASS = 'scene-target--fallback';
 const SCENE_FALLBACK_CLASS = 'scroll-scene--fallback';
 const CAMERA_FOV = 36;
 
-function showFallback(sceneContainer, fallbackContainer) {
+function showFallback(sceneContainer, targets) {
   sceneContainer.classList.add(SCENE_FALLBACK_CLASS);
-  fallbackContainer.classList.add(FALLBACK_CLASS);
+  Object.values(targets).forEach((target) => target.classList.add(FALLBACK_CLASS));
   return () => {
     sceneContainer.classList.remove(SCENE_FALLBACK_CLASS);
-    fallbackContainer.classList.remove(FALLBACK_CLASS);
+    Object.values(targets).forEach((target) => target.classList.remove(FALLBACK_CLASS));
   };
 }
 
@@ -154,8 +153,8 @@ function createPlant() {
   return { plant, outerRing, orbitRing };
 }
 
-function createVial() {
-  const vial = new THREE.Group();
+function createApproachMedicine() {
+  const medicine = new THREE.Group();
   const glass = new THREE.MeshPhysicalMaterial({
     color: 0xb58d55,
     roughness: 0.18,
@@ -174,28 +173,28 @@ function createVial() {
     new THREE.Vector2(0.16, 0.72),
     new THREE.Vector2(0, 0.72),
   ];
-  vial.add(new THREE.Mesh(new THREE.LatheGeometry(bottleProfile, 32), glass));
+  medicine.add(new THREE.Mesh(new THREE.LatheGeometry(bottleProfile, 32), glass));
 
   const stopper = new THREE.Mesh(
     new THREE.CylinderGeometry(0.22, 0.2, 0.22, 24),
     new THREE.MeshStandardMaterial({ color: 0x80633f, roughness: 0.42, metalness: 0.1 }),
   );
   stopper.position.y = 0.81;
-  vial.add(stopper);
+  medicine.add(stopper);
 
   const label = new THREE.Mesh(
     new THREE.PlaneGeometry(0.46, 0.3),
     new THREE.MeshStandardMaterial({ color: 0x355545, roughness: 0.68 }),
   );
   label.position.set(0, -0.18, 0.395);
-  vial.add(label);
+  medicine.add(label);
 
   const labelRule = new THREE.Mesh(
     new THREE.PlaneGeometry(0.24, 0.025),
     new THREE.MeshBasicMaterial({ color: 0xd7c19a }),
   );
   labelRule.position.set(0, -0.16, 0.402);
-  vial.add(labelRule);
+  medicine.add(labelRule);
 
   const globuleGeometry = new THREE.SphereGeometry(0.075, 16, 12);
   const globuleMaterial = new THREE.MeshStandardMaterial({
@@ -212,11 +211,80 @@ function createVial() {
   ].forEach((position) => {
     const globule = new THREE.Mesh(globuleGeometry, globuleMaterial);
     globule.position.set(...position);
-    vial.add(globule);
+    medicine.add(globule);
   });
 
-  vial.scale.setScalar(0.42);
-  return vial;
+  return medicine;
+}
+
+function createPractitionerMedicine() {
+  const medicine = new THREE.Group();
+  const glass = new THREE.MeshPhysicalMaterial({
+    color: 0xd7c19a,
+    roughness: 0.2,
+    transparent: true,
+    opacity: 0.56,
+    clearcoat: 1,
+  });
+  const body = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.55, 0.48, 1.08, 32),
+    glass,
+  );
+  body.position.y = -0.08;
+  medicine.add(body);
+
+  const neck = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.25, 0.3, 0.22, 24),
+    glass,
+  );
+  neck.position.y = 0.55;
+  medicine.add(neck);
+
+  const stopper = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.31, 0.28, 0.24, 24),
+    new THREE.MeshStandardMaterial({ color: 0x80633f, roughness: 0.38, metalness: 0.08 }),
+  );
+  stopper.position.y = 0.78;
+  medicine.add(stopper);
+
+  const globuleMaterial = new THREE.MeshStandardMaterial({
+    color: 0xf6f3eb,
+    roughness: 0.3,
+  });
+  [
+    [-0.2, -0.36, 0.31],
+    [0.02, -0.28, 0.43],
+    [0.22, -0.4, 0.29],
+    [-0.1, -0.1, 0.44],
+    [0.14, 0.04, 0.36],
+  ].forEach((position) => {
+    const globule = new THREE.Mesh(
+      new THREE.SphereGeometry(0.085, 16, 12),
+      globuleMaterial,
+    );
+    globule.position.set(...position);
+    medicine.add(globule);
+  });
+
+  return medicine;
+}
+
+function placeVisual(object, target, viewport, worldUnitsPerPixel, dimensions, fill) {
+  const bounds = target.getBoundingClientRect();
+  if (bounds.width <= 0 || bounds.height <= 0) {
+    return;
+  }
+
+  object.position.x = (
+    bounds.left + bounds.width / 2 - viewport.left - viewport.width / 2
+  ) * worldUnitsPerPixel;
+  object.position.y = (
+    viewport.top + viewport.height / 2 - bounds.top - bounds.height / 2
+  ) * worldUnitsPerPixel;
+  object.scale.setScalar(Math.min(
+    (bounds.width * worldUnitsPerPixel * fill) / dimensions[0],
+    (bounds.height * worldUnitsPerPixel * fill) / dimensions[1],
+  ));
 }
 
 function disposeScene(scene) {
@@ -240,10 +308,16 @@ function disposeScene(scene) {
   materials.forEach((material) => material.dispose());
 }
 
-export function initScrollScene(sceneContainer, fallbackContainer) {
-  const rail = sceneContainer.querySelector('[data-scene-rail]');
-  if (!(rail instanceof HTMLElement)) {
-    throw new Error('The scroll scene requires a rail element.');
+export function initScrollScene(sceneContainer, targets) {
+  const targetNames = ['hero', 'approach', 'practitioner'];
+  targetNames.forEach((name) => {
+    if (!(targets[name] instanceof HTMLElement)) {
+      throw new Error(`The scroll scene requires a ${name} target.`);
+    }
+  });
+
+  if (!sceneContainer.isConnected) {
+    throw new Error('The scroll scene container must be connected to the document.');
   }
 
   const canvas = document.createElement('canvas');
@@ -257,8 +331,8 @@ export function initScrollScene(sceneContainer, fallbackContainer) {
   });
 
   if (!context) {
-    console.warn('WebGL 2 is unavailable; using the static remedy illustration.');
-    return showFallback(sceneContainer, fallbackContainer);
+    console.warn('WebGL 2 is unavailable; using static scene illustrations.');
+    return showFallback(sceneContainer, targets);
   }
 
   let renderer;
@@ -271,12 +345,12 @@ export function initScrollScene(sceneContainer, fallbackContainer) {
       powerPreference: 'low-power',
     });
   } catch (error) {
-    console.error('Unable to initialize the scroll scene; using the static remedy illustration.', error);
-    return showFallback(sceneContainer, fallbackContainer);
+    console.error('Unable to initialize the scroll scene; using static illustrations.', error);
+    return showFallback(sceneContainer, targets);
   }
 
   sceneContainer.classList.remove(SCENE_FALLBACK_CLASS);
-  fallbackContainer.classList.remove(FALLBACK_CLASS);
+  Object.values(targets).forEach((target) => target.classList.remove(FALLBACK_CLASS));
   sceneContainer.append(canvas);
 
   const scene = new THREE.Scene();
@@ -297,43 +371,32 @@ export function initScrollScene(sceneContainer, fallbackContainer) {
   const { plant, outerRing, orbitRing } = createPlant();
   scene.add(plant);
 
-  const vial = createVial();
-  scene.add(vial);
+  const approachMedicine = createApproachMedicine();
+  scene.add(approachMedicine);
+
+  const practitionerMedicine = createPractitionerMedicine();
+  scene.add(practitionerMedicine);
 
   renderer.setClearColor(0x000000, 0);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
 
   let frameId = 0;
   let disposed = false;
-  let heroVisible = false;
+  const visibleTargets = new Set();
+  const targetNamesByElement = new Map(
+    Object.entries(targets).map(([name, target]) => [target, name]),
+  );
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   const render = (timestamp = 0) => {
-    const progress = getDocumentScrollProgress(
-      window.scrollY,
-      document.documentElement.scrollHeight,
-      window.innerHeight,
-    );
     const bounds = sceneContainer.getBoundingClientRect();
-    const railBounds = rail.getBoundingClientRect();
     const frustumHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(CAMERA_FOV / 2));
     const worldUnitsPerPixel = frustumHeight / bounds.height;
-    const heroBounds = fallbackContainer.getBoundingClientRect();
-    const heroCenterX = heroBounds.left + heroBounds.width / 2;
-    const heroCenterY = heroBounds.top + heroBounds.height / 2;
-    const plantWorldSize = Math.min(heroBounds.width, heroBounds.height)
-      * 0.78
-      * worldUnitsPerPixel;
-    const plantBaseY = (
-      bounds.top + bounds.height / 2 - heroCenterY
-    ) * worldUnitsPerPixel;
+    placeVisual(plant, targets.hero, bounds, worldUnitsPerPixel, [4.1, 4.1], 0.78);
+    placeVisual(approachMedicine, targets.approach, bounds, worldUnitsPerPixel, [0.8, 1.68], 0.78);
+    placeVisual(practitionerMedicine, targets.practitioner, bounds, worldUnitsPerPixel, [1.12, 1.4], 0.76);
 
-    plant.scale.setScalar(plantWorldSize / 4.1);
-    plant.position.x = (
-      heroCenterX - bounds.left - bounds.width / 2
-    ) * worldUnitsPerPixel;
-    plant.position.y = plantBaseY;
-    if (heroVisible && !motionQuery.matches && !document.hidden) {
+    if (visibleTargets.has('hero') && !motionQuery.matches && !document.hidden) {
       const time = timestamp * 0.00035;
       plant.rotation.y = Math.sin(time) * 0.16;
       plant.rotation.x = Math.cos(time * 0.7) * 0.035;
@@ -346,11 +409,13 @@ export function initScrollScene(sceneContainer, fallbackContainer) {
       orbitRing.rotation.y = 0.7;
     }
 
-    vial.position.x = (
-      railBounds.left + railBounds.width / 2 - bounds.left - bounds.width / 2
-    ) * worldUnitsPerPixel;
-    vial.position.y = 1.8 - progress * 3.6;
-    vial.rotation.set(0, (progress - 0.5) * 0.35, (progress - 0.5) * 0.16);
+    if (visibleTargets.has('approach') && !motionQuery.matches && !document.hidden) {
+      approachMedicine.rotation.y = timestamp * 0.00028;
+    } else {
+      approachMedicine.rotation.set(0, 0, 0);
+    }
+
+    practitionerMedicine.rotation.set(0, 0, 0);
     renderer.render(scene, camera);
   };
 
@@ -368,7 +433,7 @@ export function initScrollScene(sceneContainer, fallbackContainer) {
     }
 
     render(timestamp);
-    if (heroVisible) {
+    if (visibleTargets.has('hero') || visibleTargets.has('approach')) {
       frameId = window.requestAnimationFrame(renderFrame);
     }
   };
@@ -394,7 +459,9 @@ export function initScrollScene(sceneContainer, fallbackContainer) {
   const handleMotionChange = () => {
     const reduceMotion = motionQuery.matches;
     sceneContainer.classList.toggle(SCENE_FALLBACK_CLASS, reduceMotion);
-    fallbackContainer.classList.toggle(FALLBACK_CLASS, reduceMotion);
+    Object.values(targets).forEach((target) => {
+      target.classList.toggle(FALLBACK_CLASS, reduceMotion);
+    });
     if (reduceMotion) {
       cancelRender();
     } else {
@@ -410,15 +477,26 @@ export function initScrollScene(sceneContainer, fallbackContainer) {
     }
   };
 
-  const heroObserver = new IntersectionObserver((entries) => {
-    heroVisible = entries.some((entry) => entry.isIntersecting);
+  const targetObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const name = targetNamesByElement.get(entry.target);
+      if (!name) {
+        return;
+      }
+
+      if (entry.isIntersecting) {
+        visibleTargets.add(name);
+      } else {
+        visibleTargets.delete(name);
+      }
+    });
     scheduleRender();
   });
-  heroObserver.observe(fallbackContainer);
+  Object.values(targets).forEach((target) => targetObserver.observe(target));
 
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(sceneContainer);
-  resizeObserver.observe(fallbackContainer);
+  Object.values(targets).forEach((target) => resizeObserver.observe(target));
   window.addEventListener('scroll', scheduleRender, { passive: true });
   motionQuery.addEventListener('change', handleMotionChange);
   document.addEventListener('visibilitychange', handleVisibilityChange);
@@ -431,7 +509,7 @@ export function initScrollScene(sceneContainer, fallbackContainer) {
 
     disposed = true;
     cancelRender();
-    heroObserver.disconnect();
+    targetObserver.disconnect();
     resizeObserver.disconnect();
     window.removeEventListener('scroll', scheduleRender);
     motionQuery.removeEventListener('change', handleMotionChange);
@@ -440,6 +518,6 @@ export function initScrollScene(sceneContainer, fallbackContainer) {
     renderer.dispose();
     canvas.remove();
     sceneContainer.classList.remove(SCENE_FALLBACK_CLASS);
-    fallbackContainer.classList.remove(FALLBACK_CLASS);
+    Object.values(targets).forEach((target) => target.classList.remove(FALLBACK_CLASS));
   };
 }

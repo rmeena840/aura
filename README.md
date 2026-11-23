@@ -22,7 +22,13 @@ npm test
 npm run preview
 ```
 
-The test checks that the production HTML references built assets through relative paths and that those assets are present in `dist/`.
+The tests check that the production HTML and its required assets and clinic details are present in `dist/`.
+
+## 3D motion and fallbacks
+
+The leafy hero and two generic medicine illustrations use one shared Three.js scene. The Our Approach bottle sits left of the copy on wider screens and rotates in place while visible. The practitioner jar stands unlabelled, without a surrounding card, and stays still. All three visuals stay anchored to their content as the page scrolls naturally.
+
+Static SVG illustrations replace the 3D visuals when reduced motion is requested or WebGL 2 is unavailable, so the clinic information and links remain usable.
 
 ## GitHub Pages
 

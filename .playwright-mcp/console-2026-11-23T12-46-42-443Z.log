@@ -1,0 +1,5 @@
+[  588297ms] ReferenceError: timestamp is not defined
+    at http://127.0.0.1:5173/src/scene.js?t=1795438590664:369:20
+[  588298ms] ReferenceError: timestamp is not defined
+    at http://127.0.0.1:5173/src/scene.js?t=1795438590664:369:20
+[  696869ms] [WARNING] WebGL 2 is unavailable; using the static remedy illustration. @ http://127.0.0.1:5173/@vite/client:364

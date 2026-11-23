@@ -2,14 +2,23 @@ import './styles.css';
 import { initScrollScene } from './scene.js';
 
 const sceneContainer = document.querySelector('[data-scroll-scene]');
-const fallbackContainer = document.querySelector('[data-remedy-fallback]');
+const targets = {
+  hero: document.querySelector('[data-scene-target="hero"]'),
+  approach: document.querySelector('[data-scene-target="approach"]'),
+  practitioner: document.querySelector('[data-scene-target="practitioner"]'),
+};
 
-if (sceneContainer instanceof HTMLElement && fallbackContainer instanceof HTMLElement) {
+if (
+  sceneContainer instanceof HTMLElement
+  && targets.hero instanceof HTMLElement
+  && targets.approach instanceof HTMLElement
+  && targets.practitioner instanceof HTMLElement
+) {
   let disposeScene;
 
   const mountScene = () => {
     disposeScene?.();
-    disposeScene = initScrollScene(sceneContainer, fallbackContainer);
+    disposeScene = initScrollScene(sceneContainer, targets);
   };
 
   const handlePageHide = () => disposeScene?.();

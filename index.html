@@ -12,9 +12,7 @@
     <title>Aura Homoeos | A Journey to Better Health</title>
   </head>
   <body>
-    <div class="scroll-scene" data-scroll-scene aria-hidden="true">
-      <div class="scroll-scene__rail" data-scene-rail></div>
-    </div>
+    <div class="scroll-scene" data-scroll-scene aria-hidden="true"></div>
     <div class="page-shell">
       <header class="site-header">
         <a class="brand" href="#top" aria-label="Aura Homoeos home">
@@ -50,11 +48,10 @@
             </div>
             <p class="hero__hours">Open every day <span>9:30 AM - 12:30 PM</span><span>7:00 PM - 9:00 PM</span></p>
           </div>
-          <div class="hero__visual" data-remedy-fallback aria-hidden="true">
+          <div class="hero__visual" data-scene-target="hero" aria-hidden="true">
             <div class="hero__orb hero__orb--outer"></div>
             <div class="hero__orb hero__orb--inner"></div>
-            <img class="hero__plant-fallback" src="./hero-plant.svg" alt="" />
-            <img class="hero__remedy" src="./remedy-vial.svg" alt="" />
+            <img class="hero__plant-fallback scene-target__fallback" src="./hero-plant.svg" alt="" />
             <div class="hero__visual-label">A considered approach to care</div>
           </div>
           <div class="hero__index" aria-hidden="true">01 / 03</div>
@@ -76,20 +73,17 @@
               care that is right for you.
             </p>
           </div>
-          <div class="care-section__seal" aria-hidden="true">
-            <span>Care</span>
-            <span>with</span>
-            <span>attention</span>
+          <div class="care-section__visual" data-scene-target="approach" aria-hidden="true">
+            <img class="scene-target__fallback" src="./approach-medicine.svg" alt="" />
           </div>
         </section>
 
         <section class="doctor-section" id="doctor" aria-labelledby="doctor-title">
           <div class="doctor-section__inner section-wrap">
-            <div class="doctor-card" aria-hidden="true">
-              <div class="doctor-card__monogram">JK</div>
-              <div class="doctor-card__caption">Aura Homoeos / Jaipur</div>
-              <div class="doctor-card__rule"></div>
-              <span class="doctor-card__number">B.H.M.S.</span>
+            <div class="doctor-visual" aria-hidden="true">
+              <div class="doctor-visual__medicine" data-scene-target="practitioner">
+                <img class="scene-target__fallback" src="./practitioner-medicine.svg" alt="" />
+              </div>
             </div>
             <div class="doctor-section__content">
               <div class="section-kicker">02 <span>Your practitioner</span></div>
@@ -140,6 +134,7 @@
               <span class="visit-card__label">Get in touch</span>
               <h3>We'd be glad to hear from you.</h3>
               <a class="contact-link" href="tel:8003510073">8003510073</a>
+              <br />
               <a
                 class="text-link text-link--arrow"
                 href="https://www.instagram.com/aurahomoeos/"

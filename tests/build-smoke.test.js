@@ -38,7 +38,39 @@ test('production output contains the site and resolvable relative assets', () =>
   assert.ok(existsSync(resolve(outputDirectory, 'aura-mark.svg')));
   assert.match(html, /src="\.\/hero-plant\.svg"/);
   assert.ok(existsSync(resolve(outputDirectory, 'hero-plant.svg')));
-  assert.match(html, /data-scroll-scene/);
-  assert.match(html, /src="\.\/remedy-vial\.svg"/);
-  assert.ok(existsSync(resolve(outputDirectory, 'remedy-vial.svg')));
+  assert.equal((html.match(/data-scroll-scene/g) ?? []).length, 1);
+  ['hero', 'approach', 'practitioner'].forEach((target) => {
+    assert.match(html, new RegExp(`data-scene-target="${target}"`));
+  });
+  assert.doesNotMatch(html, /data-scene-rail|doctor-card__/);
+  assert.match(html, /class="doctor-visual"/);
+  assert.match(html, /class="doctor-visual__medicine" data-scene-target="practitioner"/);
+  assert.doesNotMatch(
+    html,
+    /doctor-card__caption|doctor-card__rule|doctor-card__number/,
+    'The practitioner visual should contain only the medicine.',
+  );
+  assert.match(html, /src="\.\/approach-medicine\.svg"/);
+  assert.match(html, /src="\.\/practitioner-medicine\.svg"/);
+  assert.ok(existsSync(resolve(outputDirectory, 'approach-medicine.svg')));
+  assert.ok(existsSync(resolve(outputDirectory, 'practitioner-medicine.svg')));
+
+  assert.match(html, /9:30 AM - 12:30 PM/);
+  assert.match(html, /7:00 PM - 9:00 PM/);
+  assert.match(html, /Dr\. Jyoti Kanwat/);
+  assert.match(html, /B\.H\.M\.S\./);
+  assert.match(html, /Reg\. No\. 8955/);
+  assert.match(html, /href="tel:8003510073"/);
+  assert.match(html, /href="https:\/\/maps\.app\.goo\.gl\/PMdwdZ1W32cDrYLd8"/);
+  assert.match(html, /href="https:\/\/www\.instagram\.com\/aurahomoeos\/"/);
+
+  const practitionerMedicine = readFileSync(
+    resolve(outputDirectory, 'practitioner-medicine.svg'),
+    'utf8',
+  );
+  assert.doesNotMatch(
+    practitionerMedicine,
+    /fill="#355545"/,
+    'The practitioner medicine should not have a solid inner label.',
+  );
 });

@@ -13,7 +13,6 @@
   --green-dark: #23372e;
   --brass: #80633f;
   --line: rgba(35, 55, 46, 0.18);
-  --scroll-rail-width: clamp(54px, 7vw, 96px);
   --serif: Georgia, 'Times New Roman', serif;
   --sans: Arial, Helvetica, sans-serif;
 }
@@ -51,38 +50,17 @@ a:focus-visible {
 
 .page-shell {
   position: relative;
-  z-index: 1;
   width: min(1440px, 100%);
   margin: 0 auto;
-  padding-right: var(--scroll-rail-width);
   overflow: clip;
 }
 
 .scroll-scene {
   position: fixed;
-  z-index: 0;
+  z-index: 1;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-}
-
-.scroll-scene__rail {
-  position: absolute;
-  z-index: 0;
-  top: 8vh;
-  right: 0;
-  bottom: 8vh;
-  width: var(--scroll-rail-width);
-}
-
-.scroll-scene__rail::before {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 1px;
-  background: linear-gradient(transparent, rgba(128, 99, 63, 0.4), transparent);
-  content: '';
 }
 
 .scroll-scene__canvas {
@@ -97,6 +75,10 @@ a:focus-visible {
 
 .scroll-scene--fallback {
   display: none;
+}
+
+.scene-target--fallback .scene-target__fallback {
+  display: block;
 }
 
 .site-header {
@@ -120,8 +102,8 @@ a:focus-visible {
 
 .brand__mark {
   display: block;
-  width: 46px;
-  height: 46px;
+  width: 56px;
+  height: 56px;
   flex: 0 0 auto;
   object-fit: contain;
 }
@@ -193,7 +175,7 @@ a:focus-visible {
 
 .hero__copy {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   max-width: 620px;
   padding: 90px 0 105px;
 }
@@ -306,6 +288,7 @@ a:focus-visible {
 
 .hero__visual {
   position: relative;
+  z-index: 2;
   display: grid;
   min-height: 570px;
   overflow: hidden;
@@ -326,21 +309,39 @@ a:focus-visible {
   filter: drop-shadow(0 18px 22px rgba(35, 55, 46, 0.12));
 }
 
-.hero__remedy {
+.scene-target__fallback {
   display: none;
-  position: absolute;
-  z-index: 1;
-  right: 10%;
-  bottom: 20%;
-  width: min(18%, 88px);
-  max-height: 46%;
+  position: relative;
   object-fit: contain;
   filter: drop-shadow(0 10px 14px rgba(35, 55, 46, 0.14));
 }
 
-.hero__visual--fallback .hero__plant-fallback,
-.hero__visual--fallback .hero__remedy {
-  display: block;
+.care-section__visual {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  min-height: 290px;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 52%, rgba(198, 185, 151, 0.24), transparent 68%);
+}
+
+.care-section__visual .scene-target__fallback {
+  width: min(76%, 220px);
+  max-height: 86%;
+}
+
+.doctor-visual__medicine {
+  position: relative;
+  width: 100%;
+  min-height: 180px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+}
+
+.doctor-visual__medicine .scene-target__fallback {
+  width: min(76%, 190px);
+  max-height: 100%;
 }
 
 .hero__orb {
@@ -393,9 +394,16 @@ a:focus-visible {
   display: grid;
   min-height: 590px;
   padding: 120px 0;
-  grid-template-columns: 1fr 2fr 0.7fr;
+  grid-template-columns: minmax(200px, 0.8fr) minmax(0, 1.2fr);
+  grid-template-areas:
+    "kicker content"
+    "visual content";
   gap: 36px;
   align-items: start;
+}
+
+.care-section > .section-kicker {
+  grid-area: kicker;
 }
 
 .section-kicker {
@@ -415,6 +423,7 @@ a:focus-visible {
 }
 
 .care-section__content {
+  grid-area: content;
   max-width: 620px;
 }
 
@@ -444,21 +453,16 @@ a:focus-visible {
   border-left: 1px solid var(--brass);
 }
 
-.care-section__seal {
-  display: grid;
-  width: 112px;
-  height: 112px;
-  margin-top: 130px;
-  place-content: center;
-  gap: 3px;
-  border: 1px solid rgba(174, 140, 85, 0.6);
-  border-radius: 50%;
-  color: var(--green);
-  font-size: 0.78rem;
-  font-style: italic;
-  line-height: 1.1;
-  text-align: center;
-  transform: rotate(9deg);
+.care-section__visual {
+  grid-area: visual;
+  align-self: center;
+}
+
+.care-section__content,
+.doctor-section__content,
+.site-footer {
+  position: relative;
+  z-index: 2;
 }
 
 .doctor-section {
@@ -476,55 +480,11 @@ a:focus-visible {
   align-items: center;
 }
 
-.doctor-card {
+.doctor-visual {
   position: relative;
   display: grid;
   min-height: 340px;
-  padding: 35px;
-  align-content: space-between;
-  border: 1px solid rgba(246, 243, 235, 0.28);
-  background:
-    radial-gradient(ellipse at 50% 45%, rgba(174, 140, 85, 0.18), transparent 48%),
-    linear-gradient(145deg, rgba(255, 255, 255, 0.03), transparent);
-}
-
-.doctor-card__monogram {
-  display: grid;
-  width: 142px;
-  height: 142px;
-  margin: auto;
   place-items: center;
-  border: 1px solid rgba(174, 140, 85, 0.8);
-  border-radius: 50%;
-  color: #d7c19a;
-  font-size: 4.5rem;
-  font-weight: 400;
-  letter-spacing: -0.08em;
-}
-
-.doctor-card__caption,
-.doctor-card__number {
-  color: rgba(246, 243, 235, 0.75);
-  font-family: var(--sans);
-  font-size: 0.66rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.doctor-card__number {
-  position: absolute;
-  top: 35px;
-  right: 35px;
-  color: #d7c19a;
-}
-
-.doctor-card__rule {
-  position: absolute;
-  top: 35px;
-  left: 35px;
-  width: 30px;
-  height: 1px;
-  background: var(--brass);
 }
 
 .doctor-section__content {
@@ -687,8 +647,8 @@ a:focus-visible {
 }
 
 .brand--footer .brand__mark {
-  width: 38px;
-  height: 38px;
+  width: 46px;
+  height: 46px;
 }
 
 .brand--footer .brand__name {
@@ -726,11 +686,11 @@ a:focus-visible {
   }
 
   .care-section {
-    grid-template-columns: 1fr 2fr;
+    grid-template-columns: minmax(190px, 0.8fr) minmax(0, 1.2fr);
   }
 
-  .care-section__seal {
-    display: none;
+  .care-section__visual {
+    min-height: 250px;
   }
 
   .visit-grid {
@@ -766,8 +726,8 @@ a:focus-visible {
   }
 
   .brand__mark {
-    width: 40px;
-    height: 40px;
+    width: 48px;
+    height: 48px;
   }
 
   .brand__name {
@@ -848,6 +808,10 @@ a:focus-visible {
     margin: -20px -20px 15px;
   }
 
+  .care-section__visual {
+    min-height: 250px;
+  }
+
   .hero__visual-label {
     right: 8%;
     bottom: 7%;
@@ -863,6 +827,10 @@ a:focus-visible {
     min-height: auto;
     padding: 80px 0;
     grid-template-columns: 1fr;
+    grid-template-areas:
+      "kicker"
+      "content"
+      "visual";
     gap: 32px;
   }
 
@@ -884,8 +852,12 @@ a:focus-visible {
     gap: 52px;
   }
 
-  .doctor-card {
-    min-height: 300px;
+  .doctor-visual {
+    min-height: 220px;
+  }
+
+  .doctor-visual__medicine {
+    min-height: 160px;
   }
 
   .doctor-section .section-kicker {
@@ -976,8 +948,7 @@ a:focus-visible {
     display: none;
   }
 
-  .hero__plant-fallback,
-  .hero__remedy {
+  [data-scene-target] .scene-target__fallback {
     display: block;
   }
 
