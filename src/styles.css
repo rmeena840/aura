@@ -74,17 +74,11 @@ a:focus-visible {
 }
 
 .brand__mark {
-  display: grid;
-  width: 42px;
-  height: 42px;
+  display: block;
+  width: 46px;
+  height: 46px;
   flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid var(--brass);
-  border-radius: 50%;
-  color: var(--green);
-  font-family: var(--sans);
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
+  object-fit: contain;
 }
 
 .brand__name {
@@ -631,9 +625,8 @@ a:focus-visible {
 }
 
 .brand--footer .brand__mark {
-  width: 34px;
-  height: 34px;
-  font-size: 0.59rem;
+  width: 38px;
+  height: 38px;
 }
 
 .brand--footer .brand__name {
@@ -711,8 +704,8 @@ a:focus-visible {
   }
 
   .brand__mark {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
   }
 
   .brand__name {

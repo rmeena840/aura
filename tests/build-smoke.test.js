@@ -27,5 +27,13 @@ test('production output contains the site and resolvable relative assets', () =>
     );
   });
 
-  assert.ok(existsSync(resolve(outputDirectory, 'favicon.svg')));
+  const brandImages = [...html.matchAll(/<img\b[^>]*class="brand__mark"[^>]*>/g)]
+    .map(([image]) => image);
+  assert.equal(brandImages.length, 2, 'Expected a clinic mark in the header and footer.');
+  brandImages.forEach((image) => {
+    assert.match(image, /src="\.\/aura-mark\.svg"/);
+    assert.match(image, /alt=""/);
+  });
+  assert.match(html, /<link rel="icon" href="\.\/aura-mark\.svg" type="image\/svg\+xml" \/>/);
+  assert.ok(existsSync(resolve(outputDirectory, 'aura-mark.svg')));
 });
