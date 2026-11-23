@@ -4,6 +4,27 @@ import { initHeroScene } from './scene.js';
 const sceneContainer = document.querySelector('[data-hero-scene]');
 
 if (sceneContainer instanceof HTMLElement) {
-  const disposeScene = initHeroScene(sceneContainer);
-  import.meta.hot?.dispose(disposeScene);
+  let disposeScene;
+
+  const mountScene = () => {
+    disposeScene?.();
+    disposeScene = initHeroScene(sceneContainer);
+  };
+
+  const handlePageHide = () => disposeScene?.();
+  const handlePageShow = (event) => {
+    if (event.persisted) {
+      mountScene();
+    }
+  };
+
+  mountScene();
+  window.addEventListener('pagehide', handlePageHide);
+  window.addEventListener('pageshow', handlePageShow);
+
+  import.meta.hot?.dispose(() => {
+    window.removeEventListener('pagehide', handlePageHide);
+    window.removeEventListener('pageshow', handlePageShow);
+    disposeScene?.();
+  });
 }
