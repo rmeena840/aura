@@ -12,6 +12,9 @@
     <title>Aura Homoeos | A Journey to Better Health</title>
   </head>
   <body>
+    <div class="scroll-scene" data-scroll-scene aria-hidden="true">
+      <div class="scroll-scene__rail" data-scene-rail></div>
+    </div>
     <div class="page-shell">
       <header class="site-header">
         <a class="brand" href="#top" aria-label="Aura Homoeos home">
@@ -47,9 +50,11 @@
             </div>
             <p class="hero__hours">Open every day <span>9:30 AM - 12:30 PM</span><span>7:00 PM - 9:00 PM</span></p>
           </div>
-          <div class="hero__visual" data-hero-scene aria-hidden="true">
+          <div class="hero__visual" data-remedy-fallback aria-hidden="true">
             <div class="hero__orb hero__orb--outer"></div>
             <div class="hero__orb hero__orb--inner"></div>
+            <img class="hero__plant-fallback" src="./hero-plant.svg" alt="" />
+            <img class="hero__remedy" src="./remedy-vial.svg" alt="" />
             <div class="hero__visual-label">A considered approach to care</div>
           </div>
           <div class="hero__index" aria-hidden="true">01 / 03</div>

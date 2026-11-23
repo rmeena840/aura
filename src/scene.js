@@ -1,10 +1,17 @@
 import * as THREE from 'three';
+import { getDocumentScrollProgress } from './scroll-progress.js';
 
 const FALLBACK_CLASS = 'hero__visual--fallback';
+const SCENE_FALLBACK_CLASS = 'scroll-scene--fallback';
+const CAMERA_FOV = 36;
 
-function showFallback(container) {
-  container.classList.add(FALLBACK_CLASS);
-  return () => container.classList.remove(FALLBACK_CLASS);
+function showFallback(sceneContainer, fallbackContainer) {
+  sceneContainer.classList.add(SCENE_FALLBACK_CLASS);
+  fallbackContainer.classList.add(FALLBACK_CLASS);
+  return () => {
+    sceneContainer.classList.remove(SCENE_FALLBACK_CLASS);
+    fallbackContainer.classList.remove(FALLBACK_CLASS);
+  };
 }
 
 function createLeafShape() {
@@ -16,98 +23,27 @@ function createLeafShape() {
 }
 
 function addLeaf(plant, material, position, angle, scale, depth) {
-  const shape = createLeafShape();
-  const geometry = new THREE.ShapeGeometry(shape, 16);
-  const leaf = new THREE.Mesh(geometry, material);
-
+  const leaf = new THREE.Mesh(
+    new THREE.ShapeGeometry(createLeafShape(), 16),
+    material,
+  );
   leaf.position.set(position[0], position[1], depth);
   leaf.rotation.z = angle;
   leaf.scale.setScalar(scale);
   plant.add(leaf);
 
-  const veinGeometry = new THREE.BufferGeometry().setFromPoints([
-    new THREE.Vector3(0, 0, 0.012),
-    new THREE.Vector3(0.68, 0.14, 0.012),
-  ]);
   const vein = new THREE.Line(
-    veinGeometry,
+    new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(0, 0, 0.012),
+      new THREE.Vector3(0.68, 0.14, 0.012),
+    ]),
     new THREE.LineBasicMaterial({ color: 0xc3ac7f, transparent: true, opacity: 0.7 }),
   );
   leaf.add(vein);
 }
 
-function disposeScene(scene) {
-  const geometries = new Set();
-  const materials = new Set();
-
-  scene.traverse((object) => {
-    if (object.geometry) {
-      geometries.add(object.geometry);
-    }
-
-    if (object.material) {
-      const objectMaterials = Array.isArray(object.material)
-        ? object.material
-        : [object.material];
-      objectMaterials.forEach((material) => materials.add(material));
-    }
-  });
-
-  geometries.forEach((geometry) => geometry.dispose());
-  materials.forEach((material) => material.dispose());
-}
-
-export function initHeroScene(container) {
-  const canvas = document.createElement('canvas');
-  canvas.className = 'hero__canvas';
-  canvas.setAttribute('aria-hidden', 'true');
-
-  const context = canvas.getContext('webgl2', {
-    alpha: true,
-    antialias: true,
-    powerPreference: 'low-power',
-  });
-
-  if (!context) {
-    console.warn('WebGL 2 is unavailable; using the static hero artwork.');
-    return showFallback(container);
-  }
-
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({
-      canvas,
-      context,
-      alpha: true,
-      antialias: true,
-      powerPreference: 'low-power',
-    });
-  } catch (error) {
-    console.error('Unable to initialize the hero WebGL scene; using the static hero artwork.', error);
-    return showFallback(container);
-  }
-
-  container.classList.remove(FALLBACK_CLASS);
-  container.append(canvas);
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 40);
-  camera.position.set(0, 0, 8.5);
-  camera.lookAt(0, 0, 0);
-
-  scene.add(new THREE.HemisphereLight(0xf7f1df, 0x324b3f, 2.1));
-
-  const keyLight = new THREE.DirectionalLight(0xffedc9, 3.2);
-  keyLight.position.set(-3, 5, 6);
-  scene.add(keyLight);
-
-  const fillLight = new THREE.PointLight(0xb58d55, 22, 14);
-  fillLight.position.set(3, -1, 4);
-  scene.add(fillLight);
-
+function createPlant() {
   const plant = new THREE.Group();
-  scene.add(plant);
-
   const stemCurve = new THREE.CatmullRomCurve3([
     new THREE.Vector3(0.02, -1.9, 0),
     new THREE.Vector3(-0.15, -1.12, 0.05),
@@ -116,11 +52,10 @@ export function initHeroScene(container) {
     new THREE.Vector3(0.12, 1.28, 0),
     new THREE.Vector3(0.02, 1.92, 0),
   ]);
-  const stem = new THREE.Mesh(
+  plant.add(new THREE.Mesh(
     new THREE.TubeGeometry(stemCurve, 48, 0.022, 8, false),
     new THREE.MeshStandardMaterial({ color: 0x46654e, roughness: 0.62 }),
-  );
-  plant.add(stem);
+  ));
 
   const leafMaterials = [
     new THREE.MeshStandardMaterial({
@@ -134,7 +69,6 @@ export function initHeroScene(container) {
       side: THREE.DoubleSide,
     }),
   ];
-
   [
     { position: [-0.08, -1.35], angle: 2.77, scale: 0.95, depth: 0.05 },
     { position: [-0.08, -0.84], angle: 0.34, scale: 1.08, depth: 0.14 },
@@ -167,7 +101,6 @@ export function initHeroScene(container) {
   );
   centerOrb.position.set(0.05, 0.12, 0.6);
   plant.add(centerOrb);
-
   const innerOrb = new THREE.Mesh(
     new THREE.SphereGeometry(0.14, 24, 16),
     new THREE.MeshStandardMaterial({ color: 0xf0d99e, roughness: 0.3, metalness: 0.12 }),
@@ -218,16 +151,236 @@ export function initHeroScene(container) {
     plant.add(pollen);
   });
 
+  return { plant, outerRing, orbitRing };
+}
+
+function createVial() {
+  const vial = new THREE.Group();
+  const glass = new THREE.MeshPhysicalMaterial({
+    color: 0xb58d55,
+    roughness: 0.18,
+    metalness: 0.04,
+    transparent: true,
+    opacity: 0.48,
+    clearcoat: 1,
+  });
+  const bottleProfile = [
+    new THREE.Vector2(0, -0.75),
+    new THREE.Vector2(0.31, -0.75),
+    new THREE.Vector2(0.4, -0.65),
+    new THREE.Vector2(0.4, 0.25),
+    new THREE.Vector2(0.34, 0.4),
+    new THREE.Vector2(0.18, 0.55),
+    new THREE.Vector2(0.16, 0.72),
+    new THREE.Vector2(0, 0.72),
+  ];
+  vial.add(new THREE.Mesh(new THREE.LatheGeometry(bottleProfile, 32), glass));
+
+  const stopper = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.22, 0.2, 0.22, 24),
+    new THREE.MeshStandardMaterial({ color: 0x80633f, roughness: 0.42, metalness: 0.1 }),
+  );
+  stopper.position.y = 0.81;
+  vial.add(stopper);
+
+  const label = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.46, 0.3),
+    new THREE.MeshStandardMaterial({ color: 0x355545, roughness: 0.68 }),
+  );
+  label.position.set(0, -0.18, 0.395);
+  vial.add(label);
+
+  const labelRule = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.24, 0.025),
+    new THREE.MeshBasicMaterial({ color: 0xd7c19a }),
+  );
+  labelRule.position.set(0, -0.16, 0.402);
+  vial.add(labelRule);
+
+  const globuleGeometry = new THREE.SphereGeometry(0.075, 16, 12);
+  const globuleMaterial = new THREE.MeshStandardMaterial({
+    color: 0xf6f3eb,
+    roughness: 0.28,
+    metalness: 0.04,
+  });
+  [
+    [-0.12, -0.49, 0.12],
+    [0.1, -0.4, 0.18],
+    [-0.08, -0.3, 0.22],
+    [0.14, -0.22, 0.12],
+    [-0.15, -0.13, 0.1],
+  ].forEach((position) => {
+    const globule = new THREE.Mesh(globuleGeometry, globuleMaterial);
+    globule.position.set(...position);
+    vial.add(globule);
+  });
+
+  vial.scale.setScalar(0.42);
+  return vial;
+}
+
+function disposeScene(scene) {
+  const geometries = new Set();
+  const materials = new Set();
+
+  scene.traverse((object) => {
+    if (object.geometry) {
+      geometries.add(object.geometry);
+    }
+
+    if (object.material) {
+      const objectMaterials = Array.isArray(object.material)
+        ? object.material
+        : [object.material];
+      objectMaterials.forEach((material) => materials.add(material));
+    }
+  });
+
+  geometries.forEach((geometry) => geometry.dispose());
+  materials.forEach((material) => material.dispose());
+}
+
+export function initScrollScene(sceneContainer, fallbackContainer) {
+  const rail = sceneContainer.querySelector('[data-scene-rail]');
+  if (!(rail instanceof HTMLElement)) {
+    throw new Error('The scroll scene requires a rail element.');
+  }
+
+  const canvas = document.createElement('canvas');
+  canvas.className = 'scroll-scene__canvas';
+  canvas.setAttribute('aria-hidden', 'true');
+
+  const context = canvas.getContext('webgl2', {
+    alpha: true,
+    antialias: true,
+    powerPreference: 'low-power',
+  });
+
+  if (!context) {
+    console.warn('WebGL 2 is unavailable; using the static remedy illustration.');
+    return showFallback(sceneContainer, fallbackContainer);
+  }
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas,
+      context,
+      alpha: true,
+      antialias: true,
+      powerPreference: 'low-power',
+    });
+  } catch (error) {
+    console.error('Unable to initialize the scroll scene; using the static remedy illustration.', error);
+    return showFallback(sceneContainer, fallbackContainer);
+  }
+
+  sceneContainer.classList.remove(SCENE_FALLBACK_CLASS);
+  fallbackContainer.classList.remove(FALLBACK_CLASS);
+  sceneContainer.append(canvas);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(CAMERA_FOV, 1, 0.1, 40);
+  camera.position.set(0, 0, 8.5);
+  camera.lookAt(0, 0, 0);
+
+  scene.add(new THREE.HemisphereLight(0xf6f3eb, 0x23372e, 1.8));
+
+  const keyLight = new THREE.DirectionalLight(0xffedc9, 2.4);
+  keyLight.position.set(-3, 4, 6);
+  scene.add(keyLight);
+
+  const fillLight = new THREE.PointLight(0xb58d55, 12, 12);
+  fillLight.position.set(3, -1, 4);
+  scene.add(fillLight);
+
+  const { plant, outerRing, orbitRing } = createPlant();
+  scene.add(plant);
+
+  const vial = createVial();
+  scene.add(vial);
+
   renderer.setClearColor(0x000000, 0);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
 
   let frameId = 0;
   let disposed = false;
+  let heroVisible = false;
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  const render = () => renderer.render(scene, camera);
+  const render = (timestamp = 0) => {
+    const progress = getDocumentScrollProgress(
+      window.scrollY,
+      document.documentElement.scrollHeight,
+      window.innerHeight,
+    );
+    const bounds = sceneContainer.getBoundingClientRect();
+    const railBounds = rail.getBoundingClientRect();
+    const frustumHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(CAMERA_FOV / 2));
+    const worldUnitsPerPixel = frustumHeight / bounds.height;
+    const heroBounds = fallbackContainer.getBoundingClientRect();
+    const heroCenterX = heroBounds.left + heroBounds.width / 2;
+    const heroCenterY = heroBounds.top + heroBounds.height / 2;
+    const plantWorldSize = Math.min(heroBounds.width, heroBounds.height)
+      * 0.78
+      * worldUnitsPerPixel;
+    const plantBaseY = (
+      bounds.top + bounds.height / 2 - heroCenterY
+    ) * worldUnitsPerPixel;
+
+    plant.scale.setScalar(plantWorldSize / 4.1);
+    plant.position.x = (
+      heroCenterX - bounds.left - bounds.width / 2
+    ) * worldUnitsPerPixel;
+    plant.position.y = plantBaseY;
+    if (heroVisible && !motionQuery.matches && !document.hidden) {
+      const time = timestamp * 0.00035;
+      plant.rotation.y = Math.sin(time) * 0.16;
+      plant.rotation.x = Math.cos(time * 0.7) * 0.035;
+      plant.position.y += Math.sin(time * 1.7) * 0.055 * plant.scale.x;
+      outerRing.rotation.z = -0.42 + time * 0.08;
+      orbitRing.rotation.y = 0.7 + Math.sin(time * 0.4) * 0.1;
+    } else {
+      plant.rotation.set(0, 0, 0);
+      outerRing.rotation.z = -0.42;
+      orbitRing.rotation.y = 0.7;
+    }
+
+    vial.position.x = (
+      railBounds.left + railBounds.width / 2 - bounds.left - bounds.width / 2
+    ) * worldUnitsPerPixel;
+    vial.position.y = 1.8 - progress * 3.6;
+    vial.rotation.set(0, (progress - 0.5) * 0.35, (progress - 0.5) * 0.16);
+    renderer.render(scene, camera);
+  };
+
+  const cancelRender = () => {
+    if (frameId !== 0) {
+      window.cancelAnimationFrame(frameId);
+      frameId = 0;
+    }
+  };
+
+  const renderFrame = (timestamp) => {
+    frameId = 0;
+    if (disposed || document.hidden || motionQuery.matches) {
+      return;
+    }
+
+    render(timestamp);
+    if (heroVisible) {
+      frameId = window.requestAnimationFrame(renderFrame);
+    }
+  };
+
+  const scheduleRender = () => {
+    if (!disposed && !document.hidden && !motionQuery.matches && frameId === 0) {
+      frameId = window.requestAnimationFrame(renderFrame);
+    }
+  };
+
   const resize = () => {
-    const { width, height } = container.getBoundingClientRect();
+    const { width, height } = sceneContainer.getBoundingClientRect();
     if (width <= 0 || height <= 0) {
       return;
     }
@@ -235,61 +388,41 @@ export function initHeroScene(container) {
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
-    render();
-  };
-
-  const stopAnimation = () => {
-    if (frameId !== 0) {
-      window.cancelAnimationFrame(frameId);
-      frameId = 0;
-    }
-  };
-
-  const animate = (timestamp) => {
-    frameId = 0;
-    if (disposed || document.hidden || motionQuery.matches) {
-      return;
-    }
-
-    const time = timestamp * 0.00035;
-    plant.rotation.y = Math.sin(time) * 0.16;
-    plant.rotation.x = Math.cos(time * 0.7) * 0.035;
-    plant.position.y = Math.sin(time * 1.7) * 0.055;
-    outerRing.rotation.z = -0.42 + time * 0.08;
-    orbitRing.rotation.y = 0.7 + Math.sin(time * 0.4) * 0.1;
-    render();
-    frameId = window.requestAnimationFrame(animate);
-  };
-
-  const startAnimation = () => {
-    if (!disposed && !document.hidden && !motionQuery.matches && frameId === 0) {
-      frameId = window.requestAnimationFrame(animate);
-    }
+    scheduleRender();
   };
 
   const handleMotionChange = () => {
-    if (motionQuery.matches) {
-      stopAnimation();
-      render();
+    const reduceMotion = motionQuery.matches;
+    sceneContainer.classList.toggle(SCENE_FALLBACK_CLASS, reduceMotion);
+    fallbackContainer.classList.toggle(FALLBACK_CLASS, reduceMotion);
+    if (reduceMotion) {
+      cancelRender();
     } else {
-      startAnimation();
+      resize();
     }
   };
 
   const handleVisibilityChange = () => {
     if (document.hidden) {
-      stopAnimation();
+      cancelRender();
     } else {
-      startAnimation();
+      scheduleRender();
     }
   };
 
+  const heroObserver = new IntersectionObserver((entries) => {
+    heroVisible = entries.some((entry) => entry.isIntersecting);
+    scheduleRender();
+  });
+  heroObserver.observe(fallbackContainer);
+
   const resizeObserver = new ResizeObserver(resize);
-  resizeObserver.observe(container);
+  resizeObserver.observe(sceneContainer);
+  resizeObserver.observe(fallbackContainer);
+  window.addEventListener('scroll', scheduleRender, { passive: true });
   motionQuery.addEventListener('change', handleMotionChange);
   document.addEventListener('visibilitychange', handleVisibilityChange);
-  resize();
-  startAnimation();
+  handleMotionChange();
 
   return () => {
     if (disposed) {
@@ -297,13 +430,16 @@ export function initHeroScene(container) {
     }
 
     disposed = true;
-    stopAnimation();
+    cancelRender();
+    heroObserver.disconnect();
     resizeObserver.disconnect();
+    window.removeEventListener('scroll', scheduleRender);
     motionQuery.removeEventListener('change', handleMotionChange);
     document.removeEventListener('visibilitychange', handleVisibilityChange);
     disposeScene(scene);
     renderer.dispose();
     canvas.remove();
-    container.classList.remove(FALLBACK_CLASS);
+    sceneContainer.classList.remove(SCENE_FALLBACK_CLASS);
+    fallbackContainer.classList.remove(FALLBACK_CLASS);
   };
 }

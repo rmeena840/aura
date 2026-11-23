@@ -36,4 +36,9 @@ test('production output contains the site and resolvable relative assets', () =>
   });
   assert.match(html, /<link rel="icon" href="\.\/aura-mark\.svg" type="image\/svg\+xml" \/>/);
   assert.ok(existsSync(resolve(outputDirectory, 'aura-mark.svg')));
+  assert.match(html, /src="\.\/hero-plant\.svg"/);
+  assert.ok(existsSync(resolve(outputDirectory, 'hero-plant.svg')));
+  assert.match(html, /data-scroll-scene/);
+  assert.match(html, /src="\.\/remedy-vial\.svg"/);
+  assert.ok(existsSync(resolve(outputDirectory, 'remedy-vial.svg')));
 });

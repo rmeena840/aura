@@ -1,14 +1,15 @@
 import './styles.css';
-import { initHeroScene } from './scene.js';
+import { initScrollScene } from './scene.js';
 
-const sceneContainer = document.querySelector('[data-hero-scene]');
+const sceneContainer = document.querySelector('[data-scroll-scene]');
+const fallbackContainer = document.querySelector('[data-remedy-fallback]');
 
-if (sceneContainer instanceof HTMLElement) {
+if (sceneContainer instanceof HTMLElement && fallbackContainer instanceof HTMLElement) {
   let disposeScene;
 
   const mountScene = () => {
     disposeScene?.();
-    disposeScene = initHeroScene(sceneContainer);
+    disposeScene = initScrollScene(sceneContainer, fallbackContainer);
   };
 
   const handlePageHide = () => disposeScene?.();
