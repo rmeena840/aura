@@ -1,0 +1,48 @@
+:root {
+  color-scheme: light;
+  font-family: Georgia, 'Times New Roman', serif;
+  background: #f6f3eb;
+  color: #23372e;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  overflow: hidden;
+  place-items: center;
+  isolation: isolate;
+}
+
+.hero__scene {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+
+.hero__content {
+  max-width: 42rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.hero__content h1 {
+  margin: 0;
+  font-size: clamp(3rem, 11vw, 7rem);
+}
+
+.eyebrow {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
