@@ -146,7 +146,7 @@
 
 - [ ] **Step 2: Add the Pages workflow and README**
 
-  Configure a GitHub Actions workflow for push and manual dispatch, build with Node.js, upload `dist/` as a Pages artifact, and guard deployment so only the repository default branch publishes. Document `npm install`, `npm run dev`, `npm test`, `npm run build`, and the GitHub Pages Actions source setting.
+  Configure a GitHub Actions workflow for push and manual dispatch, build with Node.js, run `npm test`, upload `dist/` as a Pages artifact, and guard deployment so only the repository default branch publishes. Document `npm install`, `npm run dev`, `npm test`, `npm run build`, and the GitHub Pages Actions source setting.
 
 - [ ] **Step 3: Run the production build and test**
 
