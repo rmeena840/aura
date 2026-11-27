@@ -123,7 +123,7 @@ export function initMotionUI() {
 
   // 4. Interactive 3D perspective tilt & specular glare on cards
   const tiltCards = document.querySelectorAll(
-    '.condition-card, .pillar-card, .visit-card, .doctor-highlight, .care-section__visual, .doctor-visual, .hero__visual',
+    '.condition-card, .pillar-card, .visit-card, .doctor-highlight, .apothecary-gallery__card, .doctor-sanctuary-card',
   );
 
   tiltCards.forEach((card) => {
