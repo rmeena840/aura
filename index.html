@@ -21,6 +21,7 @@
     <div class="scroll-scene" data-scroll-scene aria-hidden="true"></div>
     <div class="page-shell">
       <header class="site-header">
+        <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
         <a class="brand" href="#top" aria-label="Aura Homoeos home">
           <img class="brand__mark" src="./aura-mark.svg" alt="" />
           <span class="brand__name">
@@ -81,8 +82,16 @@
             </div>
           </div>
           <div class="hero__visual" data-scene-target="hero" aria-hidden="true">
+            <img class="scene-backdrop scene-backdrop--hero" src="./morphic-hero-botanical.png" alt="" loading="eager" />
             <div class="hero__orb hero__orb--outer"></div>
             <div class="hero__orb hero__orb--inner"></div>
+            <div class="hero__hud-tag hero__hud-tag--top">
+              <span class="hero__hud-dot"></span>
+              3D Botanical Essence
+            </div>
+            <div class="hero__hud-tag hero__hud-tag--bottom">
+              Constitutional Balance • Interactive
+            </div>
             <img class="hero__plant-fallback scene-target__fallback" src="./hero-plant.svg" alt="" />
             <div class="hero__visual-label">Individualized homeopathic care</div>
           </div>
@@ -121,6 +130,7 @@
             </p>
           </div>
           <div class="care-section__visual" data-scene-target="approach" aria-hidden="true">
+            <img class="scene-backdrop scene-backdrop--approach" src="./morphic-approach-apothecary.png" alt="" loading="lazy" />
             <img class="scene-target__fallback" src="./approach-medicine.svg" alt="" />
           </div>
         </section>
@@ -306,6 +316,7 @@
         <section class="doctor-section" id="doctor" aria-labelledby="doctor-title">
           <div class="doctor-section__inner section-wrap">
             <div class="doctor-visual" aria-hidden="true">
+              <img class="scene-backdrop scene-backdrop--practitioner" src="./morphic-practitioner-sanctuary.png" alt="" loading="lazy" />
               <div class="doctor-visual__medicine" data-scene-target="practitioner">
                 <img class="scene-target__fallback" src="./practitioner-medicine.svg" alt="" />
               </div>

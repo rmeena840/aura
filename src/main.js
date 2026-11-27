@@ -1,5 +1,6 @@
 import './styles.css';
 import { initScrollScene } from './scene.js';
+import { initMotionUI } from './motion-ui.js';
 
 const sceneContainer = document.querySelector('[data-scroll-scene]');
 const targets = {
@@ -7,6 +8,8 @@ const targets = {
   approach: document.querySelector('[data-scene-target="approach"]'),
   practitioner: document.querySelector('[data-scene-target="practitioner"]'),
 };
+
+let disposeMotion = initMotionUI();
 
 if (
   sceneContainer instanceof HTMLElement
@@ -21,10 +24,14 @@ if (
     disposeScene = initScrollScene(sceneContainer, targets);
   };
 
-  const handlePageHide = () => disposeScene?.();
+  const handlePageHide = () => {
+    disposeScene?.();
+    disposeMotion?.();
+  };
   const handlePageShow = (event) => {
     if (event.persisted) {
       mountScene();
+      disposeMotion = initMotionUI();
     }
   };
 
@@ -36,5 +43,6 @@ if (
     window.removeEventListener('pagehide', handlePageHide);
     window.removeEventListener('pageshow', handlePageShow);
     disposeScene?.();
+    disposeMotion?.();
   });
 }
