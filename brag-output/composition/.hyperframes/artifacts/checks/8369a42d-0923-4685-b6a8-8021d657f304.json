@@ -1,0 +1,1557 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 6
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-outro-bell\" is 1.61s but its slot (data-duration) is 1.70s — the slot is shortened to the media length when rendered. Set data-duration to ~1.61s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "20",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 20,
+    "samples": [
+      1.111,
+      3.333,
+      5.556,
+      7.778,
+      10,
+      12.222,
+      14.444,
+      16.667,
+      18.889
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.111,
+      5.556,
+      10,
+      14.444,
+      18.889
+    ],
+    "checked": 74,
+    "passed": 74
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 12,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 20 text elements stay under it for 0.5 s or more, the smallest \"A journey to better health\" at 13 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "A journey to better health",
+        "selector": "span.sh-brand-tag",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-hero.html",
+        "bbox": {
+          "x": 206,
+          "y": 61.3,
+          "width": 244.66,
+          "height": 16
+        },
+        "time": 0,
+        "times": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.25,
+          0.25,
+          0.375,
+          0.5,
+          1,
+          1.125,
+          1.25,
+          1.375,
+          1.5,
+          1.5,
+          1.75,
+          1.75,
+          2,
+          2
+        ],
+        "fontPx": 13,
+        "floorPx": 28,
+        "seconds": 4.5,
+        "elements": [
+          {
+            "selector": "span.sh-brand-tag",
+            "text": "A journey to better health",
+            "fontPx": 13,
+            "time": 0,
+            "seconds": 4.5
+          },
+          {
+            "selector": "span.sh-hours-badge",
+            "text": "Open Every Day",
+            "fontPx": 13,
+            "time": 2,
+            "seconds": 2.375
+          },
+          {
+            "selector": "div.sh-caption-pill",
+            "text": "Individualized homeopathic care",
+            "fontPx": 13.92,
+            "time": 0.375,
+            "seconds": 4
+          },
+          {
+            "selector": "div.sh-eyebrow > span:nth-of-type(2)",
+            "text": "Homeopathic Care / Jaipur",
+            "fontPx": 16,
+            "time": 0.25,
+            "seconds": 4.125
+          },
+          {
+            "selector": "div.sh-status-pill > span:nth-of-type(2)",
+            "text": "Dr. Jyoti Kanwat • Reg. 8955",
+            "fontPx": 16,
+            "time": 0.25,
+            "seconds": 4.125
+          },
+          {
+            "selector": "#sh-tag-1",
+            "text": "Diabetes",
+            "fontPx": 16.64,
+            "time": 1,
+            "seconds": 3.375
+          },
+          {
+            "selector": "#sh-tag-2",
+            "text": "Blood Pressure",
+            "fontPx": 16.64,
+            "time": 1.125,
+            "seconds": 3.25
+          },
+          {
+            "selector": "#sh-tag-6",
+            "text": "Joint Pain",
+            "fontPx": 16.64,
+            "time": 1.5,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#sh-tag-3",
+            "text": "Cholesterol",
+            "fontPx": 16.82,
+            "time": 1.25,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#sh-tag-4",
+            "text": "Thyroid",
+            "fontPx": 16.92,
+            "time": 1.375,
+            "seconds": 3
+          },
+          {
+            "selector": "#sh-tag-5",
+            "text": "Skin & Hair",
+            "fontPx": 16.97,
+            "time": 1.5,
+            "seconds": 2.875
+          },
+          {
+            "selector": "div.sh-cta",
+            "text": "Call clinic • 8003510073",
+            "fontPx": 17,
+            "time": 0,
+            "seconds": 4.5
+          },
+          {
+            "selector": "span.sh-hours-text",
+            "text": "9:30 AM - 12:30 PM • 7:00 PM - 9:00 PM",
+            "fontPx": 17,
+            "time": 2,
+            "seconds": 2.375
+          },
+          {
+            "selector": "#sh-explore-btn",
+            "text": "Explore treatments",
+            "fontPx": 17.3,
+            "time": 1.75,
+            "seconds": 2.625
+          },
+          {
+            "selector": "nav.sh-nav > span:nth-of-type(1)",
+            "text": "Approach",
+            "fontPx": 18,
+            "time": 0,
+            "seconds": 4.5
+          },
+          {
+            "selector": "nav.sh-nav > span:nth-of-type(2)",
+            "text": "Conditions",
+            "fontPx": 18,
+            "time": 0,
+            "seconds": 4.5
+          },
+          {
+            "selector": "nav.sh-nav > span:nth-of-type(3)",
+            "text": "Doctor",
+            "fontPx": 18,
+            "time": 0,
+            "seconds": 4.5
+          },
+          {
+            "selector": "nav.sh-nav > span:nth-of-type(4)",
+            "text": "Visit",
+            "fontPx": 18,
+            "time": 0,
+            "seconds": 4.5
+          },
+          {
+            "selector": "div.sh-btn-pri",
+            "text": "Call 8003510073 >",
+            "fontPx": 18,
+            "time": 1.75,
+            "seconds": 2.625
+          },
+          {
+            "selector": "#sh-intro",
+            "text": "Gentle, root-cause homeopathic treatment tailored to your body—from everyday immunity to chronic lifestyle conditions like Diabetes, Blood Pressure, and Cholesterol.",
+            "fontPx": 22,
+            "time": 0.5,
+            "seconds": 3.875
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Gentle, root-cause homeopathic treatment tailored to your...\" (22 words) is on screen 3.84 s (±0.01 s), under its 5.32 s floor: hold it about 0.5 s + 0.3 s a word (7.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Gentle, root-cause homeopathic treatment tailored to your body—from everyday immunity to chronic lifestyle conditions like Diabetes, Blood Pressure, and Cholesterol.",
+        "selector": "#sh-intro",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-hero.html",
+        "bbox": {
+          "x": 130,
+          "y": 549.73,
+          "width": 763.67,
+          "height": 96.63
+        },
+        "time": 0.5,
+        "words": 22,
+        "seconds": 3.836,
+        "floorSeconds": 5.325,
+        "measured": [
+          {
+            "time": 0.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 0.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 0.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 0.5,
+            "opacity": 0.63,
+            "heightPx": 97
+          },
+          {
+            "time": 0.625,
+            "opacity": 0.94,
+            "heightPx": 97
+          },
+          {
+            "time": 0.75,
+            "opacity": 1,
+            "heightPx": 97
+          },
+          {
+            "time": 0.875,
+            "opacity": 1,
+            "heightPx": 97
+          },
+          {
+            "time": 3.875,
+            "opacity": 1,
+            "heightPx": 97
+          },
+          {
+            "time": 4,
+            "opacity": 1,
+            "heightPx": 97
+          },
+          {
+            "time": 4.125,
+            "opacity": 1,
+            "heightPx": 97
+          },
+          {
+            "time": 4.25,
+            "opacity": 0.92,
+            "heightPx": 97
+          },
+          {
+            "time": 4.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.625,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 15 text elements stay under it for 0.5 s or more, the smallest \"A journey to better health\" at 13 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "A journey to better health",
+        "selector": "span.sa-brand-tag",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-approach.html",
+        "bbox": {
+          "x": 206,
+          "y": 61.3,
+          "width": 244.66,
+          "height": 16
+        },
+        "time": 4.5,
+        "times": [
+          4.5,
+          4.5,
+          4.5,
+          4.5,
+          4.5,
+          4.5,
+          4.5,
+          4.5,
+          4.5,
+          4.5,
+          4.75,
+          5,
+          6.125,
+          7.25,
+          7.5
+        ],
+        "fontPx": 13,
+        "floorPx": 28,
+        "seconds": 4.375,
+        "elements": [
+          {
+            "selector": "span.sa-brand-tag",
+            "text": "A journey to better health",
+            "fontPx": 13,
+            "time": 4.5,
+            "seconds": 4.375
+          },
+          {
+            "selector": "div.sa-kicker",
+            "text": "01",
+            "fontPx": 15,
+            "time": 4.5,
+            "seconds": 4.25
+          },
+          {
+            "selector": "div.sa-kicker > span:nth-of-type(1)",
+            "text": "Our approach",
+            "fontPx": 15,
+            "time": 4.5,
+            "seconds": 4.25
+          },
+          {
+            "selector": "div.sa-visual-tag",
+            "text": "Constitutional Remedy",
+            "fontPx": 15,
+            "time": 4.5,
+            "seconds": 4.25
+          },
+          {
+            "selector": "#sa-eyebrow > span:nth-of-type(2)",
+            "text": "A space to be heard",
+            "fontPx": 16,
+            "time": 4.5,
+            "seconds": 4.25
+          },
+          {
+            "selector": "#sa-pillar-1 > p:nth-of-type(1)",
+            "text": "Addressing underlying triggers rather than temporarily masking symptoms.",
+            "fontPx": 16.87,
+            "time": 5,
+            "seconds": 3.75
+          },
+          {
+            "selector": "#sa-pillar-2 > p:nth-of-type(1)",
+            "text": "Natural remedies suitable for children, adults, and senior citizens.",
+            "fontPx": 16.89,
+            "time": 6.125,
+            "seconds": 2.625
+          },
+          {
+            "selector": "#sa-pillar-3 > p:nth-of-type(1)",
+            "text": "Every prescription is matched to your constitution, lifestyle, and medical history.",
+            "fontPx": 16.95,
+            "time": 7.25,
+            "seconds": 1.5
+          },
+          {
+            "selector": "div.sa-cta",
+            "text": "Call clinic • 8003510073",
+            "fontPx": 17,
+            "time": 4.5,
+            "seconds": 4.375
+          },
+          {
+            "selector": "span.sa-nav-active",
+            "text": "Approach",
+            "fontPx": 18,
+            "time": 4.5,
+            "seconds": 4.375
+          },
+          {
+            "selector": "nav.sa-nav > span:nth-of-type(2)",
+            "text": "Conditions",
+            "fontPx": 18,
+            "time": 4.5,
+            "seconds": 4.375
+          },
+          {
+            "selector": "nav.sa-nav > span:nth-of-type(3)",
+            "text": "Doctor",
+            "fontPx": 18,
+            "time": 4.5,
+            "seconds": 4.375
+          },
+          {
+            "selector": "nav.sa-nav > span:nth-of-type(4)",
+            "text": "Visit",
+            "fontPx": 18,
+            "time": 4.5,
+            "seconds": 4.375
+          },
+          {
+            "selector": "#sa-note",
+            "text": "Every consultation builds a sustainable path toward long-term wellness.",
+            "fontPx": 18,
+            "time": 7.5,
+            "seconds": 1.25
+          },
+          {
+            "selector": "#sa-lead",
+            "text": "Homeopathic consultations at Aura Homoeos are centered on understanding each person's complete health profile—offering natural remedies for both acute ailments and long-term lifestyle conditions.",
+            "fontPx": 22,
+            "time": 4.75,
+            "seconds": 4
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Homeopathic consultations at Aura Homoeos are centered on...\" (26 words) is on screen 3.97 s (±0.01 s), under its 6.23 s floor: hold it about 0.5 s + 0.3 s a word (8.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Homeopathic consultations at Aura Homoeos are centered on understanding each person's complete health profile—offering natural remedies for both acute ailments and long-term lifestyle conditions.",
+        "selector": "#sa-lead",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-approach.html",
+        "bbox": {
+          "x": 768.55,
+          "y": 480.84,
+          "width": 977,
+          "height": 62.31
+        },
+        "time": 4.703,
+        "words": 26,
+        "seconds": 3.969,
+        "floorSeconds": 6.225,
+        "measured": [
+          {
+            "time": 4.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.75,
+            "opacity": 0.72,
+            "heightPx": 62
+          },
+          {
+            "time": 4.875,
+            "opacity": 0.99,
+            "heightPx": 62
+          },
+          {
+            "time": 5,
+            "opacity": 1,
+            "heightPx": 62
+          },
+          {
+            "time": 5.125,
+            "opacity": 1,
+            "heightPx": 62
+          },
+          {
+            "time": 8.25,
+            "opacity": 1,
+            "heightPx": 62
+          },
+          {
+            "time": 8.375,
+            "opacity": 1,
+            "heightPx": 62
+          },
+          {
+            "time": 8.5,
+            "opacity": 1,
+            "heightPx": 62
+          },
+          {
+            "time": 8.625,
+            "opacity": 0.88,
+            "heightPx": 62
+          },
+          {
+            "time": 8.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Every prescription is matched to your constitution, lifes...\" (11 words) is on screen 1.53 s (±0.01 s), under its 2.85 s floor: hold it about 0.5 s + 0.3 s a word (3.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Every prescription is matched to your constitution, lifestyle, and medical history.",
+        "selector": "#sa-pillar-3 > p:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-approach.html",
+        "bbox": {
+          "x": 1491.54,
+          "y": 702.53,
+          "width": 241.47000000000003,
+          "height": 72.46000000000004
+        },
+        "time": 7.141,
+        "words": 11,
+        "seconds": 1.531,
+        "floorSeconds": 2.85,
+        "measured": [
+          {
+            "time": 6.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.125,
+            "opacity": 0.17,
+            "heightPx": 70
+          },
+          {
+            "time": 7.25,
+            "opacity": 0.93,
+            "heightPx": 72
+          },
+          {
+            "time": 7.375,
+            "opacity": 1,
+            "heightPx": 73
+          },
+          {
+            "time": 7.5,
+            "opacity": 1,
+            "heightPx": 73
+          },
+          {
+            "time": 7.625,
+            "opacity": 1,
+            "heightPx": 73
+          },
+          {
+            "time": 8.25,
+            "opacity": 1,
+            "heightPx": 73
+          },
+          {
+            "time": 8.375,
+            "opacity": 1,
+            "heightPx": 73
+          },
+          {
+            "time": 8.5,
+            "opacity": 1,
+            "heightPx": 73
+          },
+          {
+            "time": 8.625,
+            "opacity": 0.88,
+            "heightPx": 73
+          },
+          {
+            "time": 8.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 34 text elements stay under it for 0.5 s or more, the smallest \"A journey to better health\" at 13 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "A journey to better health",
+        "selector": "span.sc-brand-tag",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-conditions.html",
+        "bbox": {
+          "x": 206,
+          "y": 61.3,
+          "width": 244.66,
+          "height": 16
+        },
+        "time": 8.875,
+        "times": [
+          8.875,
+          8.875,
+          8.875,
+          8.875,
+          8.875,
+          8.875,
+          8.875,
+          8.875,
+          8.875,
+          8.875,
+          9.375,
+          9.375,
+          9.375,
+          9.375,
+          9.375,
+          9.375,
+          10.5,
+          10.5,
+          10.5,
+          10.5,
+          10.5,
+          10.5,
+          11.625,
+          11.625,
+          11.625,
+          11.625,
+          11.625,
+          11.625,
+          11.875,
+          11.875,
+          11.875,
+          11.875,
+          11.875,
+          11.875
+        ],
+        "fontPx": 13,
+        "floorPx": 28,
+        "seconds": 4.375,
+        "elements": [
+          {
+            "selector": "span.sc-brand-tag",
+            "text": "A journey to better health",
+            "fontPx": 13,
+            "time": 8.875,
+            "seconds": 4.375
+          },
+          {
+            "selector": "#sc-card-1 > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Metabolic Care",
+            "fontPx": 13.84,
+            "time": 9.375,
+            "seconds": 3.75
+          },
+          {
+            "selector": "#sc-card-2 > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Cardiovascular",
+            "fontPx": 13.94,
+            "time": 10.5,
+            "seconds": 2.625
+          },
+          {
+            "selector": "#sc-card-3 > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Lipid & Liver",
+            "fontPx": 13.95,
+            "time": 11.625,
+            "seconds": 1.5
+          },
+          {
+            "selector": "div.sc-kicker",
+            "text": "02",
+            "fontPx": 15,
+            "time": 8.875,
+            "seconds": 4.25
+          },
+          {
+            "selector": "div.sc-kicker > span:nth-of-type(1)",
+            "text": "Conditions treated",
+            "fontPx": 15,
+            "time": 8.875,
+            "seconds": 4.25
+          },
+          {
+            "selector": "div.sc-eyebrow > span:nth-of-type(2)",
+            "text": "Holistic healing & management",
+            "fontPx": 16,
+            "time": 8.875,
+            "seconds": 4.25
+          },
+          {
+            "selector": "span.sc-more-label",
+            "text": "Also Treating",
+            "fontPx": 16,
+            "time": 11.875,
+            "seconds": 1.25
+          },
+          {
+            "selector": "div.sc-more-pills > span:nth-of-type(1)",
+            "text": "Thyroid & PCOD / PCOS",
+            "fontPx": 16,
+            "time": 11.875,
+            "seconds": 1.25
+          },
+          {
+            "selector": "div.sc-more-pills > span:nth-of-type(2)",
+            "text": "Arthritis, Uric Acid & Joint Pain",
+            "fontPx": 16,
+            "time": 11.875,
+            "seconds": 1.25
+          },
+          {
+            "selector": "div.sc-more-pills > span:nth-of-type(3)",
+            "text": "Skin & Hair Disorders",
+            "fontPx": 16,
+            "time": 11.875,
+            "seconds": 1.25
+          },
+          {
+            "selector": "div.sc-more-pills > span:nth-of-type(4)",
+            "text": "Allergies, Sinus & Asthma",
+            "fontPx": 16,
+            "time": 11.875,
+            "seconds": 1.25
+          },
+          {
+            "selector": "div.sc-more-pills > span:nth-of-type(5)",
+            "text": "Digestive & Renal Stones",
+            "fontPx": 16,
+            "time": 11.875,
+            "seconds": 1.25
+          },
+          {
+            "selector": "#sc-card-1 > p:nth-of-type(1)",
+            "text": "Constitutional support for Type 2 diabetes, fluctuating blood sugar levels, metabolic fatigue, and long-term glycemic balance.",
+            "fontPx": 16.81,
+            "time": 9.375,
+            "seconds": 3.75
+          },
+          {
+            "selector": "#sc-card-1 > ul:nth-of-type(1) > li:nth-of-type(1)",
+            "text": "Blood sugar stabilization",
+            "fontPx": 16.81,
+            "time": 9.375,
+            "seconds": 3.75
+          },
+          {
+            "selector": "#sc-card-1 > ul:nth-of-type(1) > li:nth-of-type(2)",
+            "text": "Diabetic fatigue & nerve care",
+            "fontPx": 16.81,
+            "time": 9.375,
+            "seconds": 3.75
+          },
+          {
+            "selector": "#sc-card-1 > ul:nth-of-type(1) > li:nth-of-type(3)",
+            "text": "Metabolic harmony",
+            "fontPx": 16.81,
+            "time": 9.375,
+            "seconds": 3.75
+          },
+          {
+            "selector": "#sc-card-2 > p:nth-of-type(1)",
+            "text": "Holistic management for high and fluctuating blood pressure, stress-induced hypertension, palpitations, and circulatory wellness.",
+            "fontPx": 16.92,
+            "time": 10.5,
+            "seconds": 2.625
+          },
+          {
+            "selector": "#sc-card-2 > ul:nth-of-type(1) > li:nth-of-type(1)",
+            "text": "Stress & anxiety linked BP",
+            "fontPx": 16.92,
+            "time": 10.5,
+            "seconds": 2.625
+          },
+          {
+            "selector": "#sc-card-2 > ul:nth-of-type(1) > li:nth-of-type(2)",
+            "text": "Vascular & heart rhythm calm",
+            "fontPx": 16.92,
+            "time": 10.5,
+            "seconds": 2.625
+          },
+          {
+            "selector": "#sc-card-2 > ul:nth-of-type(1) > li:nth-of-type(3)",
+            "text": "Headache & dizziness relief",
+            "fontPx": 16.92,
+            "time": 10.5,
+            "seconds": 2.625
+          },
+          {
+            "selector": "#sc-card-3 > p:nth-of-type(1)",
+            "text": "Natural support to regulate elevated cholesterol, triglycerides, and fatty liver tendencies by improving liver metabolism.",
+            "fontPx": 16.94,
+            "time": 11.625,
+            "seconds": 1.5
+          },
+          {
+            "selector": "#sc-card-3 > ul:nth-of-type(1) > li:nth-of-type(1)",
+            "text": "LDL & triglyceride balance",
+            "fontPx": 16.94,
+            "time": 11.625,
+            "seconds": 1.5
+          },
+          {
+            "selector": "#sc-card-3 > ul:nth-of-type(1) > li:nth-of-type(2)",
+            "text": "Fatty liver & metabolic support",
+            "fontPx": 16.94,
+            "time": 11.625,
+            "seconds": 1.5
+          },
+          {
+            "selector": "#sc-card-3 > ul:nth-of-type(1) > li:nth-of-type(3)",
+            "text": "Weight & lipid regulation",
+            "fontPx": 16.94,
+            "time": 11.625,
+            "seconds": 1.5
+          },
+          {
+            "selector": "div.sc-cta",
+            "text": "Call clinic • 8003510073",
+            "fontPx": 17,
+            "time": 8.875,
+            "seconds": 4.375
+          },
+          {
+            "selector": "nav.sc-nav > span:nth-of-type(1)",
+            "text": "Approach",
+            "fontPx": 18,
+            "time": 8.875,
+            "seconds": 4.375
+          },
+          {
+            "selector": "span.sc-nav-active",
+            "text": "Conditions",
+            "fontPx": 18,
+            "time": 8.875,
+            "seconds": 4.375
+          },
+          {
+            "selector": "nav.sc-nav > span:nth-of-type(3)",
+            "text": "Doctor",
+            "fontPx": 18,
+            "time": 8.875,
+            "seconds": 4.375
+          },
+          {
+            "selector": "nav.sc-nav > span:nth-of-type(4)",
+            "text": "Visit",
+            "fontPx": 18,
+            "time": 8.875,
+            "seconds": 4.375
+          },
+          {
+            "selector": "p.sc-sub",
+            "text": "Constitutional homeopathy works alongside your body's natural healing response across metabolic, cardiovascular, and chronic care.",
+            "fontPx": 20,
+            "time": 8.875,
+            "seconds": 4.25
+          },
+          {
+            "selector": "#sc-card-1 > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "01",
+            "fontPx": 21.75,
+            "time": 9.375,
+            "seconds": 3.75
+          },
+          {
+            "selector": "#sc-card-2 > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "02",
+            "fontPx": 21.9,
+            "time": 10.5,
+            "seconds": 2.625
+          },
+          {
+            "selector": "#sc-card-3 > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "03",
+            "fontPx": 21.92,
+            "time": 11.625,
+            "seconds": 1.5
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Constitutional support for Type 2 diabetes, fluctuating b...\" (17 words) is on screen 3.70 s (±0.01 s), under its 4.20 s floor: hold it about 0.5 s + 0.3 s a word (5.60 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Constitutional support for Type 2 diabetes, fluctuating blood sugar levels, metabolic fatigue, and long-term glycemic balance.",
+        "selector": "#sc-card-1 > p:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-conditions.html",
+        "bbox": {
+          "x": 164.68,
+          "y": 600.64,
+          "width": 446.17,
+          "height": 71.83000000000004
+        },
+        "time": 9.336,
+        "words": 17,
+        "seconds": 3.703,
+        "floorSeconds": 4.2,
+        "measured": [
+          {
+            "time": 9,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.375,
+            "opacity": 0.71,
+            "heightPx": 72
+          },
+          {
+            "time": 9.5,
+            "opacity": 0.98,
+            "heightPx": 73
+          },
+          {
+            "time": 9.625,
+            "opacity": 1,
+            "heightPx": 73
+          },
+          {
+            "time": 9.75,
+            "opacity": 1,
+            "heightPx": 73
+          },
+          {
+            "time": 12.625,
+            "opacity": 1,
+            "heightPx": 73
+          },
+          {
+            "time": 12.75,
+            "opacity": 1,
+            "heightPx": 73
+          },
+          {
+            "time": 12.875,
+            "opacity": 1,
+            "heightPx": 73
+          },
+          {
+            "time": 13,
+            "opacity": 0.62,
+            "heightPx": 73
+          },
+          {
+            "time": 13.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.375,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Holistic management for high and fluctuating blood pressu...\" (15 words) is on screen 2.60 s (±0.01 s), under its 3.75 s floor: hold it about 0.5 s + 0.3 s a word (5.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Holistic management for high and fluctuating blood pressure, stress-induced hypertension, palpitations, and circulatory wellness.",
+        "selector": "#sc-card-2 > p:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-conditions.html",
+        "bbox": {
+          "x": 725.74,
+          "y": 595.63,
+          "width": 457.9100000000001,
+          "height": 72.32000000000005
+        },
+        "time": 10.438,
+        "words": 15,
+        "seconds": 2.602,
+        "floorSeconds": 3.75,
+        "measured": [
+          {
+            "time": 10.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.5,
+            "opacity": 0.89,
+            "heightPx": 72
+          },
+          {
+            "time": 10.625,
+            "opacity": 0.99,
+            "heightPx": 73
+          },
+          {
+            "time": 10.75,
+            "opacity": 1,
+            "heightPx": 73
+          },
+          {
+            "time": 10.875,
+            "opacity": 1,
+            "heightPx": 73
+          },
+          {
+            "time": 12.625,
+            "opacity": 1,
+            "heightPx": 73
+          },
+          {
+            "time": 12.75,
+            "opacity": 1,
+            "heightPx": 73
+          },
+          {
+            "time": 12.875,
+            "opacity": 1,
+            "heightPx": 73
+          },
+          {
+            "time": 13,
+            "opacity": 0.62,
+            "heightPx": 73
+          },
+          {
+            "time": 13.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.375,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Natural support to regulate elevated cholesterol, triglyc...\" (15 words) is on screen 1.50 s (±0.01 s), under its 3.75 s floor: hold it about 0.5 s + 0.3 s a word (5.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Natural support to regulate elevated cholesterol, triglycerides, and fatty liver tendencies by improving liver metabolism.",
+        "selector": "#sc-card-3 > p:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-conditions.html",
+        "bbox": {
+          "x": 1288.22,
+          "y": 595.07,
+          "width": 465.81999999999994,
+          "height": 46.64999999999998
+        },
+        "time": 11.539,
+        "words": 15,
+        "seconds": 1.5,
+        "floorSeconds": 3.75,
+        "measured": [
+          {
+            "time": 11.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.5,
+            "opacity": 0.48,
+            "heightPx": 46
+          },
+          {
+            "time": 11.625,
+            "opacity": 0.9,
+            "heightPx": 47
+          },
+          {
+            "time": 11.75,
+            "opacity": 1,
+            "heightPx": 47
+          },
+          {
+            "time": 11.875,
+            "opacity": 1,
+            "heightPx": 47
+          },
+          {
+            "time": 12,
+            "opacity": 1,
+            "heightPx": 47
+          },
+          {
+            "time": 12.625,
+            "opacity": 1,
+            "heightPx": 47
+          },
+          {
+            "time": 12.75,
+            "opacity": 1,
+            "heightPx": 47
+          },
+          {
+            "time": 12.875,
+            "opacity": 1,
+            "heightPx": 47
+          },
+          {
+            "time": 13,
+            "opacity": 0.62,
+            "heightPx": 47
+          },
+          {
+            "time": 13.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.375,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"At Aura Homoeos, Dr. Jyoti Kanwat provides dedicated home...\" (25 words) is on screen 4.17 s (±0.01 s), under its 6.00 s floor: hold it about 0.5 s + 0.3 s a word (8.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "At Aura Homoeos, Dr. Jyoti Kanwat provides dedicated homeopathic consultation and treatment with close attention to each patient's physical symptoms, lifestyle, and emotional well-being.",
+        "selector": "p.sd-bio",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-doctor.html",
+        "bbox": {
+          "x": 118.77,
+          "y": 543.88,
+          "width": 832.8,
+          "height": 97.5
+        },
+        "time": 13.234,
+        "words": 25,
+        "seconds": 4.172,
+        "floorSeconds": 6,
+        "measured": [
+          {
+            "time": 12.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.25,
+            "opacity": 0.57,
+            "heightPx": 98
+          },
+          {
+            "time": 13.375,
+            "opacity": 0.93,
+            "heightPx": 98
+          },
+          {
+            "time": 13.5,
+            "opacity": 1,
+            "heightPx": 98
+          },
+          {
+            "time": 13.625,
+            "opacity": 1,
+            "heightPx": 98
+          },
+          {
+            "time": 17,
+            "opacity": 1,
+            "heightPx": 98
+          },
+          {
+            "time": 17.125,
+            "opacity": 1,
+            "heightPx": 98
+          },
+          {
+            "time": 17.25,
+            "opacity": 1,
+            "heightPx": 98
+          },
+          {
+            "time": 17.375,
+            "opacity": 0.64,
+            "heightPx": 98
+          },
+          {
+            "time": 17.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.75,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 12 text elements stay under it for 0.5 s or more, the smallest \"Clinic Hours • Jaipur\" at 14 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Clinic Hours • Jaipur",
+        "selector": "span.sd-visit-pill",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-doctor.html",
+        "bbox": {
+          "x": 1100.3,
+          "y": 366.13,
+          "width": 184.31,
+          "height": 17.95
+        },
+        "time": 14.375,
+        "times": [
+          13.25,
+          13.25,
+          13.25,
+          13.75,
+          13.75,
+          14.375,
+          14.375,
+          14.375,
+          14.375,
+          14.375,
+          14.375,
+          14.375
+        ],
+        "fontPx": 13.96,
+        "floorPx": 28,
+        "seconds": 3.125,
+        "elements": [
+          {
+            "selector": "span.sd-visit-pill",
+            "text": "Clinic Hours • Jaipur",
+            "fontPx": 13.96,
+            "time": 14.375,
+            "seconds": 3.125
+          },
+          {
+            "selector": "div.sd-slots > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Morning Session",
+            "fontPx": 13.96,
+            "time": 14.375,
+            "seconds": 3.125
+          },
+          {
+            "selector": "div.sd-slots > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Evening Session",
+            "fontPx": 13.96,
+            "time": 14.375,
+            "seconds": 3.125
+          },
+          {
+            "selector": "div.sd-kicker",
+            "text": "03 • Your Practitioner & Clinic",
+            "fontPx": 16,
+            "time": 13.25,
+            "seconds": 4.25
+          },
+          {
+            "selector": "#sd-credentials > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Certified Homeopathic Physician",
+            "fontPx": 16,
+            "time": 13.75,
+            "seconds": 3.75
+          },
+          {
+            "selector": "#sd-credentials > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Registered Medical Practitioner",
+            "fontPx": 16,
+            "time": 13.75,
+            "seconds": 3.75
+          },
+          {
+            "selector": "span.sd-visit-days",
+            "text": "Every day (Monday – Sunday)",
+            "fontPx": 16.96,
+            "time": 14.375,
+            "seconds": 3.125
+          },
+          {
+            "selector": "span.sd-addr-text",
+            "text": "16, Ratan Nagar, Dahar Ka Balaji, Sikar Road, Jaipur, Rajasthan 302039",
+            "fontPx": 16.96,
+            "time": 14.375,
+            "seconds": 3.125
+          },
+          {
+            "selector": "p.sd-cred",
+            "text": "B.H.M.S. | Reg. No. 8955",
+            "fontPx": 20,
+            "time": 13.25,
+            "seconds": 4.25
+          },
+          {
+            "selector": "#sd-cta-btn > span:nth-of-type(1)",
+            "text": "Book Consultation • 8003510073",
+            "fontPx": 20.47,
+            "time": 14.375,
+            "seconds": 3.125
+          },
+          {
+            "selector": "p.sd-bio",
+            "text": "At Aura Homoeos, Dr. Jyoti Kanwat provides dedicated homeopathic consultation and treatment with close attention to each patient's physical symptoms, lifestyle, and emotional well-being.",
+            "fontPx": 22,
+            "time": 13.25,
+            "seconds": 4.25
+          },
+          {
+            "selector": "span.sd-addr-title",
+            "text": "Aura Homoeos",
+            "fontPx": 25.93,
+            "time": 14.375,
+            "seconds": 3.125
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 4 text elements stay under it for 0.5 s or more, the smallest \"Dr. Jyoti Kanwat • B.H.M.S. • Reg. 8955\" at 19 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Dr. Jyoti Kanwat • B.H.M.S. • Reg. 8955",
+        "selector": "#so-footer > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-outro.html",
+        "bbox": {
+          "x": 520.47,
+          "y": 750.64,
+          "width": 329.91,
+          "height": 24
+        },
+        "time": 18.125,
+        "times": [
+          17.75,
+          18.125,
+          18.125,
+          18.125
+        ],
+        "fontPx": 19,
+        "floorPx": 28,
+        "seconds": 1.875,
+        "elements": [
+          {
+            "selector": "#so-footer > span:nth-of-type(1)",
+            "text": "Dr. Jyoti Kanwat • B.H.M.S. • Reg. 8955",
+            "fontPx": 19,
+            "time": 18.125,
+            "seconds": 1.875
+          },
+          {
+            "selector": "#so-footer > span:nth-of-type(3)",
+            "text": "Sikar Road, Jaipur • Open Every Day",
+            "fontPx": 19,
+            "time": 18.125,
+            "seconds": 1.875
+          },
+          {
+            "selector": "span.so-phone-pill",
+            "text": "8003510073",
+            "fontPx": 19,
+            "time": 18.125,
+            "seconds": 1.875
+          },
+          {
+            "selector": "#so-tagline",
+            "text": "A journey to better health",
+            "fontPx": 20,
+            "time": 17.75,
+            "seconds": 2.25
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 160
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

@@ -1,0 +1,1 @@
+Introducing Aura Homoeos: a calm, 3D-interactive homeopathic clinic experience for Dr. Jyoti Kanwat in Jaipur—where care begins with listening. Built with Vite and Three.js.

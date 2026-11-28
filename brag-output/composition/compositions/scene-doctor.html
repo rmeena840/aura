@@ -1,0 +1,326 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 22% 50%, rgba(134, 102, 61, 0.22), transparent 52%),
+        #1d3128;
+      color: #f6f3eb;
+      font-family: "Outfit", sans-serif;
+      overflow: hidden;
+    }
+
+    .sd-stage {
+      position: absolute;
+      inset: 0;
+      padding: 96px 130px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .sd-left {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .sd-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      color: #e5d1ad;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .sd-doctor-row {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .sd-jar-card {
+      width: 156px;
+      height: 184px;
+      border-radius: 24px;
+      background: rgba(246, 243, 235, 0.08);
+      border: 1.5px solid rgba(229, 209, 173, 0.30);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sd-doc-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sd-h2 {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 78px;
+      font-weight: 600;
+      line-height: 0.98;
+      color: #f6f3eb;
+    }
+
+    .sd-cred {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #e5d1ad;
+    }
+
+    .sd-bio {
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.58;
+      color: #e8e3d6;
+    }
+
+    .sd-badges-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 6px;
+    }
+
+    .sd-badge-box {
+      padding: 22px 24px;
+      border-radius: 20px;
+      background: rgba(246, 243, 235, 0.08);
+      border: 1.5px solid rgba(229, 209, 173, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sd-badge-val {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 34px;
+      font-weight: 600;
+      color: #e5d1ad;
+    }
+
+    .sd-badge-lbl {
+      font-size: 16px;
+      font-weight: 500;
+      color: #e8e3d6;
+    }
+
+    .sd-visit-card {
+      position: relative;
+      padding: 44px 44px;
+      border-radius: 32px;
+      background: #fbf9f4;
+      color: #1f332a;
+      border: 2px solid #e5d1ad;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .sd-visit-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sd-visit-pill {
+      padding: 7px 16px;
+      border-radius: 99px;
+      background: #2d4c3d;
+      color: #fbf9f4;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .sd-visit-days {
+      font-size: 17px;
+      font-weight: 700;
+      color: #1f332a;
+    }
+
+    .sd-slots {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .sd-slot-box {
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: #f6f3eb;
+      border: 1.5px solid rgba(31, 51, 42, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sd-slot-name {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #435249;
+    }
+
+    .sd-slot-time {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #1f332a;
+    }
+
+    .sd-address-box {
+      padding: 18px 22px;
+      border-radius: 18px;
+      background: #f6f3eb;
+      border: 1.5px solid rgba(31, 51, 42, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sd-addr-title {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: #1f332a;
+    }
+
+    .sd-addr-text {
+      font-size: 17px;
+      font-weight: 500;
+      color: #435249;
+      line-height: 1.45;
+    }
+
+    .sd-cta-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 30px;
+      border-radius: 99px;
+      background: #2d4c3d;
+      color: #fbf9f4;
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    #sd-sim-cursor {
+      position: absolute;
+      right: 48px;
+      bottom: 18px;
+      width: 38px;
+      height: 38px;
+      z-index: 30;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-doctor" data-width="1920" data-height="1080">
+    <div id="sd-main-clip" class="clip sd-stage" data-start="0" data-duration="4.36">
+      <div class="sd-left" id="sd-left">
+        <div class="sd-kicker">03 • Your Practitioner &amp; Clinic</div>
+
+        <div class="sd-doctor-row">
+          <div class="sd-jar-card" id="sd-jar">
+            <svg viewBox="0 0 240 240" width="130" height="130" aria-hidden="true">
+              <ellipse cx="120" cy="208" rx="62" ry="10" fill="#0b2018" opacity=".28" />
+              <path d="M87 54h66v26l13 16v83a18 18 0 0 1-18 18H92a18 18 0 0 1-18-18V96l13-16V54Z" fill="#d7c19a" fill-opacity=".3" stroke="#f6f3eb" stroke-opacity=".88" stroke-linejoin="round" stroke-width="4.5" />
+              <path d="M87 54h66v26H87z" fill="#80633f" />
+              <rect x="83" y="43" width="74" height="14" rx="4" fill="#d7c19a" />
+              <circle cx="104" cy="147" r="8" fill="#f6f3eb" />
+              <circle cx="121" cy="157" r="8" fill="#f6f3eb" />
+              <circle cx="137" cy="144" r="8" fill="#f6f3eb" />
+            </svg>
+          </div>
+          <div class="sd-doc-titles">
+            <h2 class="sd-h2">Dr. Jyoti Kanwat</h2>
+            <p class="sd-cred">B.H.M.S. &nbsp;|&nbsp; Reg. No. 8955</p>
+          </div>
+        </div>
+
+        <p class="sd-bio">
+          At Aura Homoeos, Dr. Jyoti Kanwat provides dedicated homeopathic consultation and treatment with close attention to each patient's physical symptoms, lifestyle, and emotional well-being.
+        </p>
+
+        <div class="sd-badges-grid" id="sd-credentials">
+          <div class="sd-badge-box">
+            <span class="sd-badge-val">B.H.M.S.</span>
+            <span class="sd-badge-lbl">Certified Homeopathic Physician</span>
+          </div>
+          <div class="sd-badge-box">
+            <span class="sd-badge-val">Reg. 8955</span>
+            <span class="sd-badge-lbl">Registered Medical Practitioner</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sd-visit-card" id="sd-visit-card">
+        <div class="sd-visit-top">
+          <span class="sd-visit-pill">Clinic Hours • Jaipur</span>
+          <span class="sd-visit-days">Every day (Monday – Sunday)</span>
+        </div>
+
+        <div class="sd-slots">
+          <div class="sd-slot-box">
+            <span class="sd-slot-name">Morning Session</span>
+            <span class="sd-slot-time">9:30 AM – 12:30 PM</span>
+          </div>
+          <div class="sd-slot-box">
+            <span class="sd-slot-name">Evening Session</span>
+            <span class="sd-slot-time">7:00 PM – 9:00 PM</span>
+          </div>
+        </div>
+
+        <div class="sd-address-box">
+          <span class="sd-addr-title">Aura Homoeos</span>
+          <span class="sd-addr-text">16, Ratan Nagar, Dahar Ka Balaji, Sikar Road, Jaipur, Rajasthan 302039</span>
+        </div>
+
+        <div class="sd-cta-btn" id="sd-cta-btn">
+          <span>Book Consultation • 8003510073</span>
+          <span>&gt;</span>
+          <svg id="sd-sim-cursor" viewBox="0 0 36 36" fill="none" data-layout-ignore>
+            <path d="M8 4L28 16L18 19L23 30L18 32L13 21L7 27V4Z" fill="#fbf9f4" stroke="#1f332a" stroke-width="2.5" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Global 13.11s is local 0.00s
+    // beat-locked: 13.11s (local 0.00s)
+    tl.fromTo("#sd-left", { opacity: 0, x: -26 }, { opacity: 1, x: 0, duration: 0.44, ease: "power3.out" }, 0.04);
+    tl.fromTo("#sd-credentials", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 0.53);
+    tl.fromTo("#sd-visit-card", { opacity: 0, x: 28, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 0.46, ease: "expo.out" }, 1.08);
+
+    // Audio-reactive jar pulse on strong beats
+    [0.53, 1.62, 2.73].forEach((bt) => {
+      tl.to("#sd-jar", { scale: 1.035, duration: 0.22, ease: "sine.out", yoyo: true, repeat: 1 }, bt);
+    });
+
+    // Simulated cursor move and consultation click at global 15.84s (local 2.73s)
+    tl.fromTo("#sd-sim-cursor", { opacity: 0, x: 70, y: 55 }, { opacity: 1, x: 0, y: 0, duration: 0.45, ease: "power3.out" }, 2.18);
+    tl.to("#sd-cta-btn", { scale: 0.96, backgroundColor: "#1d3128", duration: 0.11, ease: "power2.inOut", yoyo: true, repeat: 1 }, 2.73);
+
+    tl.to("#sd-left", { opacity: 0, x: -18, duration: 0.22, ease: "power2.in" }, 4.10);
+    tl.to("#sd-visit-card", { opacity: 0, x: 18, duration: 0.22, ease: "power2.in" }, 4.10);
+
+    window.__timelines["scene-doctor"] = tl;
+  </script>
+</template>

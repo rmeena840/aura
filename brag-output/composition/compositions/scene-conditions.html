@@ -1,0 +1,430 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(215, 193, 154, 0.28), transparent 40%),
+        radial-gradient(circle at 86% 24%, rgba(45, 76, 61, 0.09), transparent 44%),
+        #f6f3eb;
+      color: #1f332a;
+      font-family: "Outfit", sans-serif;
+      overflow: hidden;
+    }
+
+    .sc-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 104px;
+      padding: 0 130px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(246, 243, 235, 0.94);
+      border-bottom: 1.5px solid rgba(31, 51, 42, 0.18);
+    }
+
+    .sc-brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .sc-mark-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: #fbf9f4;
+      border: 1.5px solid rgba(31, 51, 42, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sc-brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sc-brand-name {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: #1f332a;
+      line-height: 1.05;
+    }
+
+    .sc-brand-tag {
+      font-size: 13px;
+      font-weight: 700;
+      color: #435249;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .sc-nav {
+      display: flex;
+      align-items: center;
+      gap: 44px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #435249;
+    }
+
+    .sc-nav-active {
+      color: #1f332a;
+      border-bottom: 2.5px solid #725530;
+      padding-bottom: 4px;
+    }
+
+    .sc-cta {
+      padding: 13px 26px;
+      border-radius: 99px;
+      border: 2px solid #2d4c3d;
+      background: #fbf9f4;
+      color: #2d4c3d;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .sc-stage {
+      position: absolute;
+      inset: 0;
+      padding: 136px 130px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .sc-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .sc-top-left {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sc-badges {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .sc-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 18px;
+      border-radius: 99px;
+      background: #fbf9f4;
+      border: 1.5px solid rgba(31, 51, 42, 0.20);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #725530;
+    }
+
+    .sc-kicker span {
+      color: #435249;
+    }
+
+    .sc-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #725530;
+    }
+
+    .sc-eyebrow-line {
+      width: 36px;
+      height: 2.5px;
+      background: #725530;
+    }
+
+    .sc-h2 {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 68px;
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      color: #1f332a;
+    }
+
+    .sc-sub {
+      font-size: 20px;
+      font-weight: 500;
+      color: #435249;
+      max-width: 560px;
+      line-height: 1.5;
+    }
+
+    .sc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .sc-card {
+      padding: 32px 30px;
+      border-radius: 26px;
+      background: #fbf9f4;
+      border: 2px solid rgba(45, 76, 61, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sc-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sc-card-tag {
+      padding: 7px 16px;
+      border-radius: 99px;
+      background: #2d4c3d;
+      color: #fbf9f4;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .sc-card-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #ece6d8;
+      color: #1f332a;
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sc-card-title {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 36px;
+      font-weight: 600;
+      color: #1f332a;
+      line-height: 1.12;
+    }
+
+    .sc-card-desc {
+      font-size: 17px;
+      font-weight: 500;
+      line-height: 1.52;
+      color: #435249;
+    }
+
+    .sc-list {
+      list-style: none;
+      padding-top: 14px;
+      border-top: 1.5px dashed rgba(31, 51, 42, 0.20);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .sc-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 17px;
+      font-weight: 600;
+      color: #1f332a;
+    }
+
+    .sc-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #725530;
+    }
+
+    .sc-more-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 30px;
+      border-radius: 20px;
+      background: #fbf9f4;
+      border: 1.5px solid rgba(31, 51, 42, 0.28);
+    }
+
+    .sc-more-label {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #725530;
+    }
+
+    .sc-more-pills {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .sc-pill {
+      padding: 8px 18px;
+      border-radius: 99px;
+      background: #f6f3eb;
+      border: 1.5px solid rgba(31, 51, 42, 0.20);
+      font-size: 16px;
+      font-weight: 600;
+      color: #1f332a;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-conditions" data-width="1920" data-height="1080">
+    <header id="sc-header-clip" class="clip sc-header" data-start="0" data-duration="4.37">
+      <div class="sc-brand">
+        <div class="sc-mark-box">
+          <svg width="46" height="46" viewBox="0 0 100 100" aria-hidden="true">
+            <g fill="#355545">
+              <path d="M49 49c-9-5-10-13-3-19 6 5 7 12 3 19Z" />
+              <path d="M51 47c2-9 9-13 17-9-2 8-8 12-17 9Z" />
+              <path d="M47 48c-8-3-14 1-14 9 7 3 13 0 14-9Z" />
+              <path d="M52 49c9-4 15 0 15 8-7 4-13 1-15-8Z" />
+            </g>
+            <path d="M50 45v15" fill="none" stroke="#80633f" stroke-linecap="round" stroke-width="2.5" />
+            <path d="M44 62h12v5l5 4v17H39V71l5-4v-5Z" fill="#355545" />
+            <path d="M44 62h12v5H44z" fill="#80633f" />
+            <path d="M42 75h16" fill="none" stroke="#f6f3eb" stroke-width="2" />
+          </svg>
+        </div>
+        <div class="sc-brand-text">
+          <span class="sc-brand-name">Aura Homoeos</span>
+          <span class="sc-brand-tag">A journey to better health</span>
+        </div>
+      </div>
+      <nav class="sc-nav">
+        <span>Approach</span>
+        <span class="sc-nav-active">Conditions</span>
+        <span>Doctor</span>
+        <span>Visit</span>
+      </nav>
+      <div class="sc-cta">Call clinic • 8003510073</div>
+    </header>
+
+    <div id="sc-main-clip" class="clip sc-stage" data-start="0" data-duration="4.37">
+      <div class="sc-top" id="sc-top-row">
+        <div class="sc-top-left">
+          <div class="sc-badges">
+            <div class="sc-kicker">02 <span>Conditions treated</span></div>
+            <div class="sc-eyebrow">
+              <span class="sc-eyebrow-line"></span>
+              <span>Holistic healing &amp; management</span>
+            </div>
+          </div>
+          <h2 class="sc-h2">Common conditions we treat &amp; help cure.</h2>
+        </div>
+        <p class="sc-sub">
+          Constitutional homeopathy works alongside your body's natural healing response across metabolic, cardiovascular, and chronic care.
+        </p>
+      </div>
+
+      <div class="sc-grid">
+        <article class="sc-card" id="sc-card-1">
+          <div class="sc-card-top">
+            <span class="sc-card-tag">Metabolic Care</span>
+            <span class="sc-card-num">01</span>
+          </div>
+          <h3 class="sc-card-title">Diabetes (Sugar Management)</h3>
+          <p class="sc-card-desc">
+            Constitutional support for Type 2 diabetes, fluctuating blood sugar levels, metabolic fatigue, and long-term glycemic balance.
+          </p>
+          <ul class="sc-list">
+            <li><span class="sc-dot"></span>Blood sugar stabilization</li>
+            <li><span class="sc-dot"></span>Diabetic fatigue &amp; nerve care</li>
+            <li><span class="sc-dot"></span>Metabolic harmony</li>
+          </ul>
+        </article>
+
+        <article class="sc-card" id="sc-card-2">
+          <div class="sc-card-top">
+            <span class="sc-card-tag">Cardiovascular</span>
+            <span class="sc-card-num">02</span>
+          </div>
+          <h3 class="sc-card-title">Blood Pressure (Hypertension)</h3>
+          <p class="sc-card-desc">
+            Holistic management for high and fluctuating blood pressure, stress-induced hypertension, palpitations, and circulatory wellness.
+          </p>
+          <ul class="sc-list">
+            <li><span class="sc-dot"></span>Stress &amp; anxiety linked BP</li>
+            <li><span class="sc-dot"></span>Vascular &amp; heart rhythm calm</li>
+            <li><span class="sc-dot"></span>Headache &amp; dizziness relief</li>
+          </ul>
+        </article>
+
+        <article class="sc-card" id="sc-card-3">
+          <div class="sc-card-top">
+            <span class="sc-card-tag">Lipid &amp; Liver</span>
+            <span class="sc-card-num">03</span>
+          </div>
+          <h3 class="sc-card-title">High Cholesterol &amp; Lipids</h3>
+          <p class="sc-card-desc">
+            Natural support to regulate elevated cholesterol, triglycerides, and fatty liver tendencies by improving liver metabolism.
+          </p>
+          <ul class="sc-list">
+            <li><span class="sc-dot"></span>LDL &amp; triglyceride balance</li>
+            <li><span class="sc-dot"></span>Fatty liver &amp; metabolic support</li>
+            <li><span class="sc-dot"></span>Weight &amp; lipid regulation</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="sc-more-bar" id="sc-more-bar">
+        <span class="sc-more-label">Also Treating</span>
+        <div class="sc-more-pills">
+          <span class="sc-pill">Thyroid &amp; PCOD / PCOS</span>
+          <span class="sc-pill">Arthritis, Uric Acid &amp; Joint Pain</span>
+          <span class="sc-pill">Skin &amp; Hair Disorders</span>
+          <span class="sc-pill">Allergies, Sinus &amp; Asthma</span>
+          <span class="sc-pill">Digestive &amp; Renal Stones</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Global 8.74s is local 0.00s
+    // beat-locked: 8.74s (local 0.00s)
+    tl.fromTo("#sc-top-row", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.36, ease: "power4.out" }, 0.0);
+
+    // Featured condition cards on every other beat: global 9.29s (local 0.55s), 10.37s (local 1.63s), 11.46s (local 2.72s)
+    // beat-grid: card 1 at 9.29s (local 0.55s), card 2 at 10.37s (local 1.63s), card 3 at 11.46s (local 2.72s)
+    tl.fromTo("#sc-card-1", { opacity: 0, y: 28, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "expo.out" }, 0.55);
+    tl.fromTo("#sc-card-2", { opacity: 0, y: 28, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "expo.out" }, 1.63);
+    tl.fromTo("#sc-card-3", { opacity: 0, y: 28, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "expo.out" }, 2.72);
+    tl.fromTo("#sc-more-bar", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 3.05);
+
+    tl.to("#sc-top-row", { opacity: 0, y: -14, duration: 0.22, ease: "power2.in" }, 4.10);
+    tl.to("#sc-card-1", { opacity: 0, y: -12, duration: 0.22, ease: "power2.in" }, 4.10);
+    tl.to("#sc-card-2", { opacity: 0, y: -12, duration: 0.22, ease: "power2.in" }, 4.10);
+    tl.to("#sc-card-3", { opacity: 0, y: -12, duration: 0.22, ease: "power2.in" }, 4.10);
+    tl.to("#sc-more-bar", { opacity: 0, y: -12, duration: 0.22, ease: "power2.in" }, 4.10);
+
+    window.__timelines["scene-conditions"] = tl;
+  </script>
+</template>

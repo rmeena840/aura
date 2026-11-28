@@ -1,0 +1,142 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(215, 193, 154, 0.38), transparent 55%),
+        #f6f3eb;
+      color: #1f332a;
+      font-family: "Outfit", sans-serif;
+      overflow: hidden;
+    }
+
+    .so-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 120px;
+      text-align: center;
+    }
+
+    .so-crest-ring {
+      width: 152px;
+      height: 152px;
+      border-radius: 50%;
+      background: #fbf9f4;
+      border: 2px solid #725530;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .so-title {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 98px;
+      font-weight: 600;
+      color: #1f332a;
+      letter-spacing: -0.03em;
+      line-height: 0.98;
+    }
+
+    .so-tagline {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #725530;
+    }
+
+    .so-quote {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 44px;
+      font-style: italic;
+      font-weight: 400;
+      color: #2d4c3d;
+      margin-top: 2px;
+    }
+
+    .so-footer-card {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 28px;
+      padding: 20px 40px;
+      border-radius: 99px;
+      background: #fbf9f4;
+      border: 1.5px solid rgba(31, 51, 42, 0.30);
+      font-size: 19px;
+      font-weight: 600;
+      color: #1f332a;
+    }
+
+    .so-sep {
+      color: #725530;
+      font-weight: 700;
+    }
+
+    .so-phone-pill {
+      padding: 8px 20px;
+      border-radius: 99px;
+      background: #2d4c3d;
+      color: #fbf9f4;
+      font-weight: 700;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-outro" data-width="1920" data-height="1080">
+    <div id="so-main-clip" class="clip so-stage" data-start="0" data-duration="2.53">
+      <div class="so-crest-ring" id="so-crest">
+        <svg width="94" height="94" viewBox="0 0 100 100" aria-hidden="true">
+          <g fill="#355545">
+            <path d="M49 49c-9-5-10-13-3-19 6 5 7 12 3 19Z" />
+            <path d="M51 47c2-9 9-13 17-9-2 8-8 12-17 9Z" />
+            <path d="M47 48c-8-3-14 1-14 9 7 3 13 0 14-9Z" />
+            <path d="M52 49c9-4 15 0 15 8-7 4-13 1-15-8Z" />
+          </g>
+          <path d="M50 45v15" fill="none" stroke="#80633f" stroke-linecap="round" stroke-width="2.5" />
+          <path d="M44 62h12v5l5 4v17H39V71l5-4v-5Z" fill="#355545" />
+          <path d="M44 62h12v5H44z" fill="#80633f" />
+          <path d="M42 75h16" fill="none" stroke="#f6f3eb" stroke-width="2" />
+        </svg>
+      </div>
+
+      <h1 class="so-title" id="so-title">Aura Homoeos</h1>
+      <p class="so-tagline" id="so-tagline">A journey to better health</p>
+      <p class="so-quote" id="so-quote">Care that begins with listening.</p>
+
+      <div class="so-footer-card" id="so-footer">
+        <span>Dr. Jyoti Kanwat • B.H.M.S. • Reg. 8955</span>
+        <span class="so-sep">|</span>
+        <span>Sikar Road, Jaipur • Open Every Day</span>
+        <span class="so-phone-pill">8003510073</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Global 17.47s is local 0.00s
+    // beat-locked: 17.47s (local 0.00s)
+    tl.fromTo("#so-crest", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.42, ease: "expo.out" }, 0.0);
+    tl.fromTo(
+      "#so-title",
+      { opacity: 0, filter: "blur(8px)", y: 16 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.38, ease: "power4.out" },
+      0.05
+    );
+    tl.fromTo("#so-tagline", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 0.18);
+    tl.fromTo("#so-quote", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 0.32);
+    tl.fromTo("#so-footer", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 0.48);
+
+    // Audio-reactive crest glow pulse at global 18.56s (local 1.09s)
+    tl.to("#so-crest", { scale: 1.036, duration: 0.24, ease: "sine.out", yoyo: true, repeat: 1 }, 1.09);
+
+    window.__timelines["scene-outro"] = tl;
+  </script>
+</template>
