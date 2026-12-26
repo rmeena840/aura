@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Homoeos — Clinic Patient Education Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-ivory: #f7f7ef;
+      --bg-sage: #e8eddf;
+      --bg-sage-soft: #eef2e7;
+      --forest: #203e34;
+      --forest-deep: #162c24;
+      --forest-mid: #355545;
+      --gold: #80633f;
+      --gold-soft: #b8986b;
+      --lime: #dce7b8;
+      --muted: #4b5d52;
+      --border: #d2dccb;
+      --white: #ffffff;
+
+      --font-serif-en: 'Cormorant Garamond', Georgia, serif;
+      --font-sans-en: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-hi: 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Devanagari Sangam MN', sans-serif;
+      --font-hi-display: 'Tiro Devanagari Hindi', 'Noto Sans Devanagari', serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #dde3d8;
+      color: var(--forest);
+      font-family: var(--font-hi);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Interactive Preview Toolbar (hidden when printing) */
+    .toolbar {
+      width: 100%;
+      max-width: 900px;
+      background: var(--forest-deep);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 12px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-sans-en);
+      box-shadow: 0 10px 28px rgba(22, 44, 36, 0.22);
+    }
+
+    .toolbar__info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toolbar__title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .toolbar__sub {
+      font-size: 12px;
+      color: #c7d5c6;
+    }
+
+    .toolbar__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toolbar__btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      font-family: var(--font-sans-en);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .toolbar__btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .toolbar__btn--active {
+      background: var(--lime);
+      color: var(--forest-deep);
+      border-color: var(--lime);
+      font-weight: 600;
+    }
+
+    .toolbar__btn--print {
+      background: var(--white);
+      color: var(--forest-deep);
+      border-color: var(--white);
+      font-weight: 700;
+      padding: 8px 16px;
+    }
+
+    .toolbar__btn--print:hover {
+      background: var(--lime);
+      border-color: var(--lime);
+    }
+
+    /* Main Clinic Board (2:3 Portrait Ratio — ideal for A3, A2, 2ft x 3ft Sunboard/Acrylic) */
+    .board {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      aspect-ratio: 2 / 3;
+      min-height: 1280px;
+      background: var(--bg-ivory);
+      border-radius: 18px;
+      box-shadow: 0 24px 64px rgba(22, 44, 36, 0.18);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 34px 36px 30px;
+      border: 1px solid var(--border);
+    }
+
+    /* High-contrast theme option for maximum distance readability */
+    .board.theme-contrast {
+      --bg-ivory: #ffffff;
+      --bg-sage: #edf2ea;
+      --bg-sage-soft: #f4f7f2;
+      --forest: #122820;
+      --forest-deep: #0c1d17;
+      --muted: #24382f;
+      --border: #b8c9b6;
+    }
+
+    /* Subtle decorative inner frame for wall-board elegance */
+    .board::before {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border: 1.5px solid rgba(128, 99, 63, 0.28);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    /* Soft botanical ambient corner wash */
+    .board__bg-wash {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(220, 231, 184, 0.42) 0%, transparent 38%),
+        radial-gradient(circle at 100% 100%, rgba(232, 237, 223, 0.65) 0%, transparent 42%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .board__content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      gap: 18px;
+    }
+
+    /* HEADER */
+    .header {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 22px;
+      padding: 8px 12px 14px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .logo-crest {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--forest-mid);
+      box-shadow: 0 0 0 4px var(--bg-sage), 0 6px 18px rgba(32, 62, 52, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-crest svg {
+      width: 52px;
+      height: 74px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .brand__name {
+      font-family: var(--font-serif-en);
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.01em;
+      color: var(--forest);
+    }
+
+    .brand__tagline {
+      font-family: var(--font-serif-en);
+      font-style: italic;
+      font-size: 19px;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+
+    .doctor {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .doctor__name {
+      font-family: var(--font-sans-en);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--forest-deep);
+      background: var(--bg-sage);
+      padding: 4px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+    }
+
+    .doctor__role {
+      font-family: var(--font-sans-en);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--muted);
+      padding-left: 2px;
+    }
+
+    .contact-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      background: var(--forest);
+      color: var(--white);
+      padding: 12px 18px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(32, 62, 52, 0.14);
+      flex-shrink: 0;
+    }
+
+    .contact-pill__label {
+      font-family: var(--font-sans-en);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--lime);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .contact-pill__number {
+      font-family: var(--font-sans-en);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      line-height: 1.1;
+    }
+
+    /* MAIN BANNER */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--forest) 0%, var(--forest-deep) 100%);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 14px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(220, 231, 184, 0.25);
+    }
+
+    .hero-banner__inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .hero-banner__ornament {
+      width: 36px;
+      height: 1.5px;
+      background: var(--lime);
+      opacity: 0.7;
+    }
+
+    .hero-banner__text {
+      font-family: var(--font-hi);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.015em;
+      line-height: 1.25;
+      color: var(--white);
+    }
+
+    /* CONDITIONS GRID */
+    .conditions-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px 15px;
+      align-content: stretch;
+    }
+
+    .condition-card {
+      background: var(--white);
+      border: 1.25px solid var(--border);
+      border-left: 4.5px solid var(--forest-mid);
+      border-radius: 12px;
+      padding: 13px 16px 13px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 3px 12px rgba(32, 62, 52, 0.04);
+    }
+
+    .condition-card--accent {
+      border-left-color: var(--gold);
+    }
+
+    .condition-card--wide-row {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 15px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      box-shadow: none;
+    }
+
+    .condition-card__head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .condition-card__icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--bg-sage);
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .condition-card--accent .condition-card__icon {
+      background: #f4eee4;
+      color: var(--gold);
+    }
+
+    .condition-card__icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .condition-card__title {
+      font-family: var(--font-hi);
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--forest-deep);
+      line-height: 1.25;
+    }
+
+    .condition-card__list {
+      font-family: var(--font-hi);
+      font-size: 16.8px;
+      font-weight: 500;
+      line-height: 1.54;
+      color: var(--muted);
+      padding-left: 46px;
+    }
+
+    .condition-card__en {
+      font-family: var(--font-sans-en);
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--forest-mid);
+    }
+
+    /* FOOTER — TIMINGS & ADDRESS */
+    .footer {
+      background: var(--forest);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 18px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1px 1.15fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .footer__divider {
+      width: 1px;
+      height: 100%;
+      min-height: 82px;
+      background: rgba(220, 231, 184, 0.28);
+    }
+
+    .footer__block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer__heading {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-hi);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--lime);
+      letter-spacing: 0.01em;
+    }
+
+    .footer__heading svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .footer__text {
+      font-family: var(--font-hi);
+      font-size: 17.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--white);
+    }
+
+    .footer__note {
+      display: inline-block;
+      margin-top: 3px;
+      width: fit-content;
+      font-family: var(--font-hi);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--forest-deep);
+      background: var(--lime);
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+
+    .footer__sub {
+      font-family: var(--font-hi);
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #d6e2d4;
+    }
+
+    /* PRINT STYLES — Vector-sharp A3 / Sunboard PDF Export */
+    @page {
+      size: 297mm 420mm;
+      margin: 0;
+    }
+
+    @media print {
+      html,
+      body {
+        width: 297mm;
+        height: 420mm;
+        background: var(--bg-ivory);
+        padding: 0;
+        margin: 0;
+        display: block;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .board {
+        max-width: none;
+        width: 297mm;
+        height: 420mm;
+        min-height: 420mm;
+        aspect-ratio: auto;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+        padding: 16mm 16mm 14mm;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .board::before {
+        inset: 7mm;
+      }
+    }
+
+    @media screen and (max-width: 780px) {
+      .board {
+        aspect-ratio: auto;
+        min-height: auto;
+        padding: 22px 18px;
+      }
+
+      .header {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+      }
+
+      .doctor {
+        justify-content: center;
+      }
+
+      .contact-pill {
+        align-items: center;
+      }
+
+      .conditions-grid,
+      .condition-card--wide-row,
+      .footer {
+        grid-template-columns: 1fr;
+      }
+
+      .footer__divider {
+        width: 100%;
+        height: 1px;
+        min-height: 1px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Preview & Export Toolbar (automatically hidden when printing) -->
+  <div class="toolbar" role="region" aria-label="Board export controls">
+    <div class="toolbar__info">
+      <div class="toolbar__title">Aura Homoeos — Clinic Patient Education Board</div>
+      <div class="toolbar__sub">2:3 Portrait Ratio · Ready for A3 / A2 / 2×3 ft Sunboard or Acrylic Print</div>
+    </div>
+    <div class="toolbar__actions">
+      <button type="button" class="toolbar__btn toolbar__btn--active" id="btnIvory">Botanical Ivory</button>
+      <button type="button" class="toolbar__btn" id="btnContrast">High Contrast</button>
+      <button type="button" class="toolbar__btn toolbar__btn--print" id="btnPrint">Print / Save Print PDF</button>
+    </div>
+  </div>
+
+  <!-- Printable Clinic Board -->
+  <main class="board" id="clinicBoard">
+    <div class="board__bg-wash" aria-hidden="true"></div>
+
+    <div class="board__content">
+      <!-- Header -->
+      <header class="header">
+        <div class="logo-crest" aria-label="Aura Homoeos Emblem">
+          <svg viewBox="0 0 40 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g>
+              <path d="M19.2 23.2C12 19.2 11.2 12.8 16.8 8C21.6 12 22.4 17.6 19.2 23.2Z" fill="#355545" />
+              <path d="M20.8 21.6C22.4 14.4 28 11.2 34.4 14.4C32.8 20.8 28 24 20.8 21.6Z" fill="#355545" />
+              <path d="M17.6 22.4C11.2 20 6.4 23.2 6.4 29.6C12 32 16.8 29.6 17.6 22.4Z" fill="#355545" />
+              <path d="M21.6 23.2C28.8 20 33.6 23.2 33.6 29.6C28 32.8 23.2 30.4 21.6 23.2Z" fill="#355545" />
+            </g>
+            <path d="M20 20V32" stroke="#80633F" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M15.2 33.6H24.8V37.6L28.8 40.8V54.4H11.2V40.8L15.2 37.6V33.6Z" fill="#355545" />
+            <path d="M15.2 33.6H24.8V37.6H15.2V33.6Z" fill="#80633F" />
+            <path d="M13.6 44H26.4" stroke="#F6F3EB" stroke-width="2" />
+          </svg>
+        </div>
+
+        <div class="brand">
+          <h1 class="brand__name">Aura Homoeos</h1>
+          <p class="brand__tagline">A Journey to Better Health</p>
+          <div class="doctor">
+            <span class="doctor__name">Dr. Jyoti Kanwat, BHMS</span>
+            <span class="doctor__role">Consultant Homoeopathic Physician</span>
+          </div>
+        </div>
+
+        <div class="contact-pill">
+          <span class="contact-pill__label">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            Mobile / Appointment
+          </span>
+          <span class="contact-pill__number">8003510073</span>
+        </div>
+      </header>
+
+      <!-- Main Hindi Banner -->
+      <section class="hero-banner" aria-label="Treatment Promise">
+        <div class="hero-banner__inner">
+          <span class="hero-banner__ornament" aria-hidden="true"></span>
+          <h2 class="hero-banner__text">रोगों का सम्पूर्ण एवं सुरक्षित उपचार</h2>
+          <span class="hero-banner__ornament" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <!-- 10 Disease Categories Grid -->
+      <section class="conditions-grid" aria-label="Conditions Treated">
+        <!-- 1. Skin Diseases -->
+        <article class="condition-card">
+          <div class="condition-card__head">
+            <span class="condition-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+              </svg>
+            </span>
+            <h3 class="condition-card__title">चर्म रोग</h3>
+          </div>
+          <p class="condition-card__list">
+            दाद, खुजली, एक्जिमा, सफेद दाग, मस्से, डर्मेटाइटिस, धूप से एलर्जी।
+          </p>
+        </article>
+
+        <!-- 2. Allergy -->
+        <article class="condition-card condition-card--accent">
+          <div class="condition-card__head">
+            <span class="condition-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2" />
+              </svg>
+            </span>
+            <h3 class="condition-card__title">एलर्जी</h3>
+          </div>
+          <p class="condition-card__list">
+            मौसम बदलने से होने वाली परेशानियाँ जैसे छींकें, नाक से पानी, नाक व आँख में खुजली, धूल-मिट्टी से एलर्जी, टॉन्सिलाइटिस, त्वचा का लाल होना, दाने व खुजली होना।
+          </p>
+        </article>
+
+        <!-- 3. Stomach Diseases -->
+        <article class="condition-card condition-card--accent">
+          <div class="condition-card__head">
+            <span class="condition-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22c4.4 0 8-3.6 8-8 0-3.5-2.2-6.5-5.3-7.6L13 3h-2l-.7 3.4C7.2 7.5 5 10.5 5 14c0 4.4 3.6 8 7 8z" />
+                <path d="M9.5 14.5c1 1 4 1 5 0" />
+              </svg>
+            </span>
+            <h3 class="condition-card__title">पेट के रोग</h3>
+          </div>
+          <p class="condition-card__list">
+            गैस, एसिडिटी, अपच, भूख न लगना, पेट में आफरा आना, पेट दर्द, अल्सर, कब्ज, पाइल्स (बवासीर), फिशर।
+          </p>
+        </article>
+
+        <!-- 4. ENT Diseases -->
+        <article class="condition-card">
+          <div class="condition-card__head">
+            <span class="condition-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0" />
+                <path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4" />
+              </svg>
+            </span>
+            <h3 class="condition-card__title">कान, नाक व गले के रोग</h3>
+          </div>
+          <p class="condition-card__list">
+            कान से पस आना, कान में दर्द, नाक की हड्डी बढ़ना, पॉलिप, मुँह व जीभ पर छाले।
+          </p>
+        </article>
+
+        <!-- 5. Women's Diseases -->
+        <article class="condition-card">
+          <div class="condition-card__head">
+            <span class="condition-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="9" r="5" />
+                <path d="M12 14v7" />
+                <path d="M9 18h6" />
+              </svg>
+            </span>
+            <h3 class="condition-card__title">स्त्री रोग</h3>
+          </div>
+          <p class="condition-card__list">
+            मासिक धर्म में अनियमितता, माहवारी में दर्द, सफेद पानी <span class="condition-card__en">(Leucorrhoea)</span>।
+          </p>
+        </article>
+
+        <!-- 6. Infant & Child Diseases -->
+        <article class="condition-card condition-card--accent">
+          <div class="condition-card__head">
+            <span class="condition-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9 10h.01" />
+                <path d="M15 10h.01" />
+                <path d="M9.5 15a3.5 3.5 0 0 0 5 0" />
+              </svg>
+            </span>
+            <h3 class="condition-card__title">शिशु एवं बाल रोग</h3>
+          </div>
+          <p class="condition-card__list">
+            दाँत आने में परेशानी, भूख न लगना, कमजोरी, मौसमी बीमारियाँ, <span class="condition-card__en">Adenoid</span>।
+          </p>
+        </article>
+
+        <!-- 7. Dental Diseases -->
+        <article class="condition-card condition-card--accent">
+          <div class="condition-card__head">
+            <span class="condition-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 4c-2.5 0-4 2-4 5 0 3 1.5 5 2 8 .5 2.5 1.5 3 2.5 3s1.5-2 2.5-4h4c1 2 1.5 4 2.5 4s2-.5 2.5-3c.5-3 2-5 2-8 0-3-1.5-5-4-5-2 0-3 1-5 1S9 4 7 4z" />
+              </svg>
+            </span>
+            <h3 class="condition-card__title">दंत रोग</h3>
+          </div>
+          <p class="condition-card__list">
+            दाँतों में दर्द, खून व पस आना, मुँह से बदबू आना, पायरिया।
+          </p>
+        </article>
+
+        <!-- 8. Urinary Diseases -->
+        <article class="condition-card">
+          <div class="condition-card__head">
+            <span class="condition-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z" />
+                <path d="M12 18a3 3 0 0 0 3-3" />
+              </svg>
+            </span>
+            <h3 class="condition-card__title">पेशाब संबंधी रोग</h3>
+          </div>
+          <p class="condition-card__list">
+            पथरी, पेशाब में जलन, रुकावट व खून आना।
+          </p>
+        </article>
+
+        <!-- Row 5: Hair Problems (compact) + Others (wider) -->
+        <div class="condition-card--wide-row">
+          <!-- 9. Hair Problems -->
+          <article class="condition-card">
+            <div class="condition-card__head">
+              <span class="condition-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3c4 2 6 6 6 10a6 6 0 0 1-12 0c0-4 2-8 6-10z" />
+                  <path d="M12 3v16" />
+                </svg>
+              </span>
+              <h3 class="condition-card__title">बालों की समस्या</h3>
+            </div>
+            <p class="condition-card__list">
+              बालों का झड़ना, गंजापन, डैंड्रफ।
+            </p>
+          </article>
+
+          <!-- 10. Others -->
+          <article class="condition-card condition-card--accent">
+            <div class="condition-card__head">
+              <span class="condition-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                </svg>
+              </span>
+              <h3 class="condition-card__title">अन्य</h3>
+            </div>
+            <p class="condition-card__list">
+              थायरॉइड, माइग्रेन, उच्च रक्तचाप, निम्न रक्तचाप, कमर व जोड़ों में दर्द, मोटापा, सर्दी-खाँसी व जुकाम बार-बार होना।
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Footer: Consultation Timings & Clinic Location -->
+      <footer class="footer">
+        <div class="footer__block">
+          <div class="footer__heading">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            परामर्श समय
+          </div>
+          <p class="footer__text">
+            प्रातःकाल 10:00 से 1:00 बजे तक<br />
+            सायं 7:30 से 8:30 बजे तक
+          </p>
+          <span class="footer__note">रविवार प्रातःकाल अवकाश</span>
+        </div>
+
+        <div class="footer__divider" aria-hidden="true"></div>
+
+        <div class="footer__block">
+          <div class="footer__heading">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            स्थान
+          </div>
+          <p class="footer__text">
+            16, रतन नगर, डहर का बालाजी,<br />
+            बालाजी हॉस्पिटल वाली गली, सीकर रोड,<br />
+            जयपुर (राजस्थान) – 302039
+          </p>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    const board = document.getElementById('clinicBoard');
+    const btnIvory = document.getElementById('btnIvory');
+    const btnContrast = document.getElementById('btnContrast');
+    const btnPrint = document.getElementById('btnPrint');
+
+    btnIvory.addEventListener('click', () => {
+      board.classList.remove('theme-contrast');
+      btnIvory.classList.add('toolbar__btn--active');
+      btnContrast.classList.remove('toolbar__btn--active');
+    });
+
+    btnContrast.addEventListener('click', () => {
+      board.classList.add('theme-contrast');
+      btnContrast.classList.add('toolbar__btn--active');
+      btnIvory.classList.remove('toolbar__btn--active');
+    });
+
+    btnPrint.addEventListener('click', () => {
+      window.print();
+    });
+  </script>
+</body>
+</html>
